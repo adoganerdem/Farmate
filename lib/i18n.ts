@@ -58,7 +58,11 @@ interface UIStrings {
 
   budgetTitle: (unit: string) => string;
   budgetIntro: string;
+  budgetEstHead: string;
+  budgetActHead: string;
   budgetCostLabel: string;
+  budgetActualLabel: string;
+  budgetRemainingLabel: string;
   budgetRevenueLabel: string;
   budgetProfitLabel: string;
   budgetReference: (currency: string, amount: string, unit: string) => string;
@@ -123,8 +127,12 @@ export const UI: Record<Lang, UIStrings> = {
 
     budgetTitle: (unit) => `🧾 Budget per ${unit}`,
     budgetIntro:
-      "Editable starting estimates — put in your own numbers as you get real quotes. Land rent starts at 0 because it varies a lot.",
-    budgetCostLabel: "Total cost",
+      "Editable starting estimates — fill in Actual as you spend to track against plan. Land rent starts at 0 because it varies a lot.",
+    budgetEstHead: "Est.",
+    budgetActHead: "Actual",
+    budgetCostLabel: "Total estimate",
+    budgetActualLabel: "Actual so far",
+    budgetRemainingLabel: "Remaining budget",
     budgetRevenueLabel: "Revenue (avg yield × price)",
     budgetProfitLabel: "Profit",
     budgetReference: (currency, amount, unit) =>
@@ -199,8 +207,12 @@ export const UI: Record<Lang, UIStrings> = {
 
     budgetTitle: (unit) => `🧾 ${unit.charAt(0).toLocaleUpperCase("tr-TR") + unit.slice(1)} başına bütçe`,
     budgetIntro:
-      "Düzenlenebilir başlangıç tahminleri — gerçek fiyatları öğrendikçe kendi rakamlarını gir. Arazi kirası çok değiştiği için 0'dan başlar.",
-    budgetCostLabel: "Toplam maliyet",
+      "Düzenlenebilir başlangıç tahminleri — harcadıkça 'Gerçek' sütununu doldurarak planı takip et. Arazi kirası çok değiştiği için 0'dan başlar.",
+    budgetEstHead: "Tahmin",
+    budgetActHead: "Gerçek",
+    budgetCostLabel: "Toplam tahmin",
+    budgetActualLabel: "Şu ana kadar (gerçek)",
+    budgetRemainingLabel: "Kalan bütçe",
     budgetRevenueLabel: "Gelir (ort. verim × fiyat)",
     budgetProfitLabel: "Kâr",
     budgetReference: (currency, amount, unit) =>

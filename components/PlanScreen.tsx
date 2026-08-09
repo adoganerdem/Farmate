@@ -55,6 +55,7 @@ export default function PlanScreen({ crop, lang, onNavigate }: PlanScreenProps) 
   const locale = lang === "tr" ? "tr-TR" : "en-US";
   const planKey = `farmate:plan:${crop.id}`;
   const budgetKey = `farmate:budget:${crop.id}`;
+  const actualKey = `farmate:actual:${crop.id}`;
 
   const [goal, setGoal] = useState(4000);
   const [price, setPrice] = useState(plan?.price.default ?? 0);
@@ -62,6 +63,7 @@ export default function PlanScreen({ crop, lang, onNavigate }: PlanScreenProps) 
   const [amounts, setAmounts] = useState<Record<string, number>>(() =>
     defaultBudget(plan)
   );
+  const [actuals, setActuals] = useState<Record<string, number>>({});
 
   // Restore saved plan + budget on mount / crop change.
   useEffect(() => {
@@ -91,6 +93,13 @@ export default function PlanScreen({ crop, lang, onNavigate }: PlanScreenProps) 
       /* no saved budget yet */
     }
     setAmounts(base);
+
+    try {
+      const savedA = window.localStorage.getItem(actualKey);
+      setActuals(savedA ? (JSON.parse(savedA) as Record<string, number>) : {});
+    } catch {
+      setActuals({});
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [crop.id]);
 
@@ -123,10 +132,24 @@ export default function PlanScreen({ crop, lang, onNavigate }: PlanScreenProps) 
     });
   };
 
+  const updateActual = (id: string, value: number) => {
+    setActuals((prev) => {
+      const next = { ...prev, [id]: value };
+      try {
+        window.localStorage.setItem(actualKey, JSON.stringify(next));
+      } catch {
+        /* storage unavailable */
+      }
+      return next;
+    });
+  };
+
   const resetBudget = () => {
     setAmounts(defaultBudget(plan));
+    setActuals({});
     try {
       window.localStorage.removeItem(budgetKey);
+      window.localStorage.removeItem(actualKey);
     } catch {
       /* ignore */
     }
@@ -139,6 +162,11 @@ export default function PlanScreen({ crop, lang, onNavigate }: PlanScreenProps) 
     (sum, l) => sum + (amounts[l.id] ?? 0),
     0
   );
+  const totalActual = plan.budgetLines.reduce(
+    (sum, l) => sum + (actuals[l.id] ?? 0),
+    0
+  );
+  const remaining = totalCost - totalActual;
   const revenue = plan.yield.mid * price;
   const profit = revenue - totalCost;
 
@@ -249,6 +277,11 @@ export default function PlanScreen({ crop, lang, onNavigate }: PlanScreenProps) 
           {ui.budgetIntro}
         </div>
 
+        <div className="budget-head">
+          <span className="budget-head-label">{ui.budgetEstHead}</span>
+          <span className="budget-head-label">{ui.budgetActHead}</span>
+        </div>
+
         {plan.budgetLines.map((line) => (
           <div className="budget-row" key={line.id}>
             <span className="budget-label">{t(line.label, lang)}</span>
@@ -265,6 +298,19 @@ export default function PlanScreen({ crop, lang, onNavigate }: PlanScreenProps) 
                 }
               />
             </span>
+            <span className="budget-amount">
+              <span className="cur">{plan.currency}</span>
+              <input
+                type="number"
+                className="budget-input"
+                value={actuals[line.id] ?? 0}
+                min={0}
+                step={5}
+                onChange={(e) =>
+                  updateActual(line.id, parseFloat(e.target.value) || 0)
+                }
+              />
+            </span>
           </div>
         ))}
 
@@ -274,6 +320,21 @@ export default function PlanScreen({ crop, lang, onNavigate }: PlanScreenProps) 
             <span className="val">{money(totalCost)}</span>
           </div>
           <div className="budget-sum">
+            <span>{ui.budgetActualLabel}</span>
+            <span className="val">{money(totalActual)}</span>
+          </div>
+          <div className="budget-sum total">
+            <span>{ui.budgetRemainingLabel}</span>
+            <span
+              className={
+                "val " +
+                (remaining >= 0 ? "budget-profit-pos" : "budget-profit-neg")
+              }
+            >
+              {money(remaining)}
+            </span>
+          </div>
+          <div className="budget-sum" style={{ marginTop: 6 }}>
             <span>{ui.budgetRevenueLabel}</span>
             <span className="val">{money(revenue)}</span>
           </div>
