@@ -50,6 +50,92 @@ const cornIowa: Crop = {
         url: "https://crops.extension.iastate.edu/",
       },
     },
+    alerts: [
+      {
+        id: "spring-frost",
+        months: [3, 4],
+        emoji: "🌡️",
+        title: { en: "Watch for a late frost", tr: "Geç dona dikkat" },
+        body: {
+          en: "Planting season is near. Make sure the danger of a late frost has passed and soil holds steadily above 50°F before you plant.",
+          tr: "Ekim mevsimi yaklaşıyor. Ekmeden önce geç don tehlikesinin geçtiğinden ve toprağın istikrarlı biçimde 10°C üstünde olduğundan emin ol.",
+        },
+        source: {
+          label: { en: "National Weather Service — local forecast", tr: "Ulusal Hava Servisi — yerel tahmin" },
+          url: "https://www.weather.gov/",
+        },
+      },
+      {
+        id: "early-pests",
+        months: [5, 6],
+        emoji: "🐛",
+        title: { en: "Scout for weeds & early pests", tr: "Yabancı ot ve erken zararlı taraması" },
+        body: {
+          en: "Young corn is vulnerable now. Walk your field weekly for weeds and early insects like cutworm, and act early.",
+          tr: "Genç mısır şu an savunmasız. Tarlanı haftalık dolaş; yabancı otlar ve kesik kurdu gibi erken böcekler için erken önlem al.",
+        },
+        source: {
+          label: { en: "Iowa State University — crop pest resources", tr: "Iowa State University — ürün zararlıları kaynakları" },
+          url: "https://crops.extension.iastate.edu/",
+        },
+      },
+      {
+        id: "pollination-heat",
+        months: [7],
+        emoji: "☀️",
+        title: { en: "Heat & drought at pollination", tr: "Döllenmede sıcak ve kuraklık" },
+        body: {
+          en: "Pollination is the most water-sensitive stage. Watch heat and drought stress closely and check the latest outlooks.",
+          tr: "Döllenme suya en duyarlı dönemdir. Sıcak ve kuraklık stresini yakından izle ve güncel tahminleri kontrol et.",
+        },
+        source: {
+          label: { en: "National Weather Service — heat & drought outlook", tr: "Ulusal Hava Servisi — sıcaklık ve kuraklık tahmini" },
+          url: "https://www.weather.gov/",
+        },
+      },
+      {
+        id: "disease-drydown",
+        months: [8, 9],
+        emoji: "🍂",
+        title: { en: "Disease scouting & dry-down", tr: "Hastalık taraması ve kuruma" },
+        body: {
+          en: "Scout for late-season disease and track grain moisture as it dries down. Watch for an early frost as harvest nears.",
+          tr: "Geç sezon hastalıkları için tara ve kuruma sürecinde dane nemini takip et. Hasat yaklaşırken erken dona dikkat et.",
+        },
+        source: {
+          label: { en: "National Weather Service — local forecast", tr: "Ulusal Hava Servisi — yerel tahmin" },
+          url: "https://www.weather.gov/",
+        },
+      },
+      {
+        id: "harvest-weather",
+        months: [10],
+        emoji: "🚜",
+        title: { en: "Harvest-weather watch", tr: "Hasat havası takibi" },
+        body: {
+          en: "It's harvest time. Watch for rain or an early snow that can delay you, and time your days around the forecast.",
+          tr: "Hasat zamanı. Seni geciktirebilecek yağmur ya da erken kara dikkat et ve günlerini tahmine göre ayarla.",
+        },
+        source: {
+          label: { en: "National Weather Service — local forecast", tr: "Ulusal Hava Servisi — yerel tahmin" },
+          url: "https://www.weather.gov/",
+        },
+      },
+      {
+        id: "offseason-planning",
+        months: [11, 12, 1, 2],
+        emoji: "🗓️",
+        title: { en: "Off-season: plan ahead", tr: "Sezon dışı: ileriyi planla" },
+        body: {
+          en: "Quiet months. Line up seed and financing, review your budget, and get your plan ready for spring.",
+          tr: "Sakin aylar. Tohum ve finansmanı ayarla, bütçeni gözden geçir ve planını bahara hazırla.",
+        },
+        source: {
+          label: { en: "USDA farmers.gov — plan & fund", tr: "USDA farmers.gov — planla ve finanse et" },
+          url: "https://www.farmers.gov/",
+        },
+      },
+    ],
     calendar: {
       stages: [
         {

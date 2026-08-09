@@ -30,6 +30,8 @@ interface UIStrings {
 
   homePick: string;
   homeBanner: (crop: string, region: string) => string;
+  alertBadge: string;
+  alertSourceCta: string;
 
   guideSuffix: string;
   guideCalendarTitle: string;
@@ -89,6 +91,8 @@ export const UI: Record<Lang, UIStrings> = {
     homePick: "🗺️ Pick your crop",
     homeBanner: (crop, region) =>
       `You picked ${crop} in ${region} — one of the best ${crop.toLowerCase()}-growing spots in the world. Tap the Guide tab to learn the basics.`,
+    alertBadge: "Heads up",
+    alertSourceCta: "Official live updates →",
 
     guideSuffix: "— the basics",
     guideCalendarTitle: "🗓️ Season calendar",
@@ -161,6 +165,8 @@ export const UI: Record<Lang, UIStrings> = {
     homePick: "🗺️ Ürününü seç",
     homeBanner: (crop, region) =>
       `${region}'da ${crop.toLowerCase()} seçtin — dünyanın en iyi ${crop.toLowerCase()} yetiştirme bölgelerinden biri. Temelleri öğrenmek için Rehber sekmesine dokun.`,
+    alertBadge: "Dikkat",
+    alertSourceCta: "Resmî canlı bilgi →",
 
     guideSuffix: "— temeller",
     guideCalendarTitle: "🗓️ Sezon takvimi",

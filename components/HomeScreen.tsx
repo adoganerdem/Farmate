@@ -12,8 +12,34 @@ export default function HomeScreen({ crops, activeCropId, onPick, lang }: Props)
   const ui = UI[lang];
   const active = crops.find((c) => c.id === activeCropId);
 
+  // Date-aware advisory: pick the alert for the current month.
+  const month = new Date().getMonth() + 1;
+  const alert = active?.detail?.alerts.find((a) => a.months.includes(month));
+
   return (
     <div className="screen">
+      {alert && (
+        <div className="alert-card">
+          <span className="alert-emoji">{alert.emoji}</span>
+          <div className="alert-body">
+            <span className="alert-badge">{ui.alertBadge}</span>
+            <div className="alert-title">{t(alert.title, lang)}</div>
+            <p className="alert-text">{t(alert.body, lang)}</p>
+            {alert.source.url && (
+              <a
+                className="alert-link"
+                href={alert.source.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {ui.alertSourceCta}
+              </a>
+            )}
+            <div className="alert-src">{t(alert.source.label, lang)}</div>
+          </div>
+        </div>
+      )}
+
       <div className="section-h">{ui.homePick}</div>
       <div className="crop-grid">
         {crops.map((crop) => {

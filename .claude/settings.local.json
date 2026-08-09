@@ -19,7 +19,8 @@
       "PowerShell(git -C $repo add -A)",
       "PowerShell(git -C $repo log --oneline)",
       "PowerShell($repo = \"C:\\\\Users\\\\asus\\\\OneDrive\\\\Desktop\\\\Farmate\")",
-      "WebFetch(domain:www.extension.iastate.edu)"
+      "WebFetch(domain:www.extension.iastate.edu)",
+      "PowerShell(git -C $repo status --short)"
     ]
   }
 }

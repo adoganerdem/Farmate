@@ -119,6 +119,19 @@ export interface SeasonStage {
   tasks: Localized[];
 }
 
+/** A seasonal, date-aware advisory. We surface the one matching the current
+ *  month and always link to an official *live* source for real-time data. */
+export interface SeasonAlert {
+  id: string;
+  /** Calendar months (1-12) this advisory applies to. */
+  months: number[];
+  emoji: string;
+  title: Localized;
+  body: Localized;
+  /** Official live source to check now (e.g. National Weather Service). */
+  source: Source;
+}
+
 /** Full teaching content for an available crop. */
 export interface CropDetail {
   guide: {
@@ -126,6 +139,8 @@ export interface CropDetail {
     tip: GuideTip;
     source: Source;
   };
+  /** Date-aware advisories; Home shows the one for the current month. */
+  alerts: SeasonAlert[];
   /** Season timeline from soil prep to harvest. */
   calendar: {
     stages: SeasonStage[];
