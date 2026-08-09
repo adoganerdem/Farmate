@@ -1,36 +1,38 @@
 import type { Crop } from "@/lib/types";
+import { t, UI, type Lang } from "@/lib/i18n";
 import { emphasize } from "./emphasize";
 
-export default function GuideScreen({ crop }: { crop: Crop }) {
+export default function GuideScreen({ crop, lang }: { crop: Crop; lang: Lang }) {
   const detail = crop.detail;
   if (!detail) return null;
+  const ui = UI[lang];
   const { guide } = detail;
 
   return (
     <div className="screen">
       <div className="section-h">
-        {crop.emoji} {crop.name} — the basics
+        {crop.emoji} {t(crop.name, lang)} {ui.guideSuffix}
       </div>
       <div className="icon-grid">
         {guide.facts.map((fact) => (
-          <div className="icon-card" key={fact.label}>
+          <div className="icon-card" key={fact.label.en}>
             <div className="emoji">{fact.emoji}</div>
-            <div className="label">{fact.label}</div>
-            <div className="value">{fact.value}</div>
+            <div className="label">{t(fact.label, lang)}</div>
+            <div className="value">{t(fact.value, lang)}</div>
           </div>
         ))}
       </div>
       <div className="tip-card">
-        {guide.tip.emoji} {emphasize(guide.tip.text)}
+        {guide.tip.emoji} {emphasize(t(guide.tip.text, lang))}
       </div>
       <div className="source-note">
-        Based on{" "}
+        {ui.sourcePrefix}
         {guide.source.url ? (
           <a href={guide.source.url} target="_blank" rel="noopener noreferrer">
-            {guide.source.label}
+            {t(guide.source.label, lang)}
           </a>
         ) : (
-          guide.source.label
+          t(guide.source.label, lang)
         )}
         .
       </div>

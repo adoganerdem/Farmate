@@ -86,6 +86,25 @@ body {
   align-items: center;
   gap: 5px;
 }
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lang-toggle {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 12.5px;
+  padding: 6px 11px;
+  border: none;
+  border-radius: 100px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
 .greeting {
   color: #fff;
   font-size: 15px;
@@ -347,9 +366,10 @@ body {
   display: block;
 }
 .navbtn .lb {
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 800;
   margin-top: 3px;
+  white-space: nowrap;
 }
 .navbtn.active {
   color: var(--grass-dark);

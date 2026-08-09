@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { Crop, PlanModel } from "@/lib/types";
+import { t, UI, type Lang } from "@/lib/i18n";
 import { emphasize } from "./emphasize";
 
 type Scenario = number | null;
@@ -34,9 +35,11 @@ function compute(plan: PlanModel, goal: number, price: number): Result {
   };
 }
 
-export default function PlanScreen({ crop }: { crop: Crop }) {
+export default function PlanScreen({ crop, lang }: { crop: Crop; lang: Lang }) {
   const plan = crop.detail?.plan;
+  const ui = UI[lang];
   const storageKey = `farmate:plan:${crop.id}`;
+  const locale = lang === "tr" ? "tr-TR" : "en-US";
 
   const [goal, setGoal] = useState(4000);
   const [price, setPrice] = useState(plan?.price.default ?? 0);
@@ -61,6 +64,7 @@ export default function PlanScreen({ crop }: { crop: Crop }) {
 
   if (!plan) return null;
 
+  const unitLabel = t(plan.unit, lang);
   const fmtPrice = (p: number) => `${plan.currency}${p.toFixed(2)}/${plan.yieldUnit}`;
 
   const onCalculate = () => {
@@ -74,21 +78,17 @@ export default function PlanScreen({ crop }: { crop: Crop }) {
   };
 
   const scenarioText = (n: Scenario) =>
-    n === null
-      ? "Not viable at this price"
-      : `${n.toLocaleString()} ${plan.unit}s`;
+    n === null ? ui.planNotViable : ui.planUnits(n.toLocaleString(locale), unitLabel);
 
   return (
     <div className="screen">
-      <div className="section-h">💰 My Plan</div>
+      <div className="section-h">{ui.planTitle}</div>
       <div className="tip-card" style={{ borderLeftColor: "var(--grass)" }}>
-        🎯 Tell us your goal, we&apos;ll estimate how much land you&apos;d need.
-        These are {emphasize("*ballpark ranges*")}, not a promise — real results
-        depend on your soil, weather, and management.
+        {emphasize(ui.planIntro)}
       </div>
 
       <div className="plan-card">
-        <label className="plan-label">Target monthly income</label>
+        <label className="plan-label">{ui.planIncomeLabel}</label>
         <div className="plan-input-row">
           <span className="plan-prefix">{plan.currency}</span>
           <input
@@ -99,11 +99,11 @@ export default function PlanScreen({ crop }: { crop: Crop }) {
             step={100}
             onChange={(e) => setGoal(parseFloat(e.target.value) || 0)}
           />
-          <span className="plan-suffix">/ mo</span>
+          <span className="plan-suffix">{ui.planPerMonth}</span>
         </div>
 
         <label className="plan-label" style={{ marginTop: 16 }}>
-          Expected {crop.name.toLowerCase()} price
+          {ui.planPriceLabel(t(crop.name, lang))}
         </label>
         <div className="slider-row">
           <input
@@ -117,55 +117,55 @@ export default function PlanScreen({ crop }: { crop: Crop }) {
           <span className="slider-val">{fmtPrice(price)}</span>
         </div>
         <div className="plan-hint">
-          Prices here range {plan.currency}
-          {plan.price.min.toFixed(2)}–{plan.currency}
-          {plan.price.max.toFixed(2)}/{plan.yieldUnit}. Slide to test scenarios,
-          and check today&apos;s local price before deciding.
+          {ui.planHint(
+            plan.currency,
+            plan.price.min.toFixed(2),
+            plan.price.max.toFixed(2),
+            plan.yieldUnit
+          )}
         </div>
 
         <button className="calc-btn" onClick={onCalculate}>
-          Calculate my scope →
+          {ui.planCalc}
         </button>
       </div>
 
       {result && (
         <div>
           <div className="section-h" style={{ marginTop: 22 }}>
-            📊 What this could take
+            {ui.planResultTitle}
           </div>
           <div className="scenario-card conservative">
-            <div className="scenario-name">🌧️ Tough season</div>
+            <div className="scenario-name">{ui.planTough}</div>
             <div>
               <div className="scenario-acres">{scenarioText(result.low)}</div>
-              <div className="scenario-note">Lower yield, lower price</div>
+              <div className="scenario-note">{ui.planToughNote}</div>
             </div>
           </div>
           <div className="scenario-card average">
-            <div className="scenario-name">🌤️ Average season</div>
+            <div className="scenario-name">{ui.planAvg}</div>
             <div>
               <div className="scenario-acres">{scenarioText(result.mid)}</div>
-              <div className="scenario-note">
-                Typical {crop.region.name} yield &amp; your price
-              </div>
+              <div className="scenario-note">{ui.planAvgNote(crop.region.name)}</div>
             </div>
           </div>
           <div className="scenario-card good">
-            <div className="scenario-name">☀️ Good season</div>
+            <div className="scenario-name">{ui.planGood}</div>
             <div>
               <div className="scenario-acres">{scenarioText(result.high)}</div>
-              <div className="scenario-note">Higher yield, higher price</div>
+              <div className="scenario-note">{ui.planGoodNote}</div>
             </div>
           </div>
           <div className="source-note" style={{ marginTop: 14 }}>
-            Based on{" "}
+            {ui.sourcePrefix}
             {plan.source.url ? (
               <a href={plan.source.url} target="_blank" rel="noopener noreferrer">
-                {plan.source.label}
+                {t(plan.source.label, lang)}
               </a>
             ) : (
-              plan.source.label
+              t(plan.source.label, lang)
             )}
-            . {plan.disclaimer}
+            . {t(plan.disclaimer, lang)}
           </div>
         </div>
       )}

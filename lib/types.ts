@@ -1,8 +1,10 @@
 // Farmate core data model.
 //
 // Roadmap principle: crop / region / plan are *data*, never hardcoded logic.
-// The pilot ships one fully-detailed crop (Iowa corn) but the shapes below are
-// generic so adding a crop is a data task, not a code change.
+// Every user-facing string is `Localized` ({ en, tr }) so a new language is a
+// data change, not a code change. The pilot ships one fully-detailed crop.
+
+import type { Localized } from "./i18n";
 
 /** Paid supplier content must be distinguishable from organic recommendations
  *  in the data model from day one (roadmap §4), even before any sponsor exists. */
@@ -10,38 +12,38 @@ export type Sponsorship = "organic" | "sponsored";
 
 /** Every factual / safety claim carries an official source (roadmap §4). */
 export interface Source {
-  label: string;
+  label: Localized;
   url?: string;
 }
 
 export interface Region {
   id: string; // e.g. "iowa-us"
-  name: string; // e.g. "Iowa"
-  country: string; // e.g. "USA"
+  name: string; // proper noun, same across languages, e.g. "Iowa"
+  country: Localized; // e.g. { en: "USA", tr: "ABD" }
 }
 
 /** Key planting facts shown as icon cards on the Guide screen. */
 export interface GuideFact {
   emoji: string;
-  label: string; // e.g. "Plant when"
-  value: string; // e.g. "Mid Apr – Mid May"
+  label: Localized;
+  value: Localized;
 }
 
 export interface GuideTip {
   emoji: string;
-  /** Plain text. Wrap emphasis in *asterisks* — the UI renders it bold. */
-  text: string;
+  /** Wrap emphasis in *asterisks* — the UI renders it bold. */
+  text: Localized;
 }
 
 export interface ChecklistStep {
   id: string;
-  label: string;
+  label: Localized;
 }
 
 /** One frame of the gamified growing-plant progress animation. */
 export interface GrowthStage {
   emoji: string;
-  caption: string;
+  caption: Localized;
 }
 
 /**
@@ -50,7 +52,7 @@ export interface GrowthStage {
  */
 export interface PlanModel {
   currency: string; // "$"
-  unit: string; // land unit, e.g. "acre"
+  unit: Localized; // land unit, e.g. { en: "acre", tr: "akr" }
   yieldUnit: string; // e.g. "bu" (bushel)
   /** Estimated production cost per land unit. */
   costPerUnit: number;
@@ -64,7 +66,7 @@ export interface PlanModel {
   priceFloor: number;
   source: Source;
   /** Always-visible "not financial advice" framing (roadmap §4). */
-  disclaimer: string;
+  disclaimer: Localized;
 }
 
 /** A government/official funding program a beginner can pursue. */
@@ -72,16 +74,16 @@ export type IncentiveKind = "loan" | "grant" | "cost-share" | "tax-credit" | "in
 
 export interface Incentive {
   id: string;
-  name: string; // e.g. "FSA Microloan"
-  provider: string; // e.g. "USDA Farm Service Agency"
+  name: Localized;
+  provider: Localized;
   emoji: string;
   kind: IncentiveKind;
   /** What the program is / does. */
-  summary: string;
+  summary: Localized;
   /** Why it matters for a true beginner (the personalization farmers.gov lacks). */
-  goodFor: string;
+  goodFor: Localized;
   /** Range/label only — never a promised figure. Optional. */
-  amountLabel?: string;
+  amountLabel?: Localized;
   /** Official program page (roadmap: official sources only). */
   source: Source;
   /** Paid placements must be flagged distinctly from organic (roadmap §4). */
@@ -104,7 +106,7 @@ export interface CropDetail {
 
 export interface Crop {
   id: string; // e.g. "corn-iowa"
-  name: string; // e.g. "Corn"
+  name: Localized; // e.g. { en: "Corn", tr: "Mısır" }
   emoji: string; // e.g. "🌽"
   region: Region;
   /** false => shown locked / "coming soon" on Home. */

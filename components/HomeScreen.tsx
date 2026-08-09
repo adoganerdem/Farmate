@@ -1,17 +1,20 @@
 import type { Crop } from "@/lib/types";
+import { t, UI, type Lang } from "@/lib/i18n";
 
 interface Props {
   crops: Crop[];
   activeCropId: string;
   onPick: (cropId: string) => void;
+  lang: Lang;
 }
 
-export default function HomeScreen({ crops, activeCropId, onPick }: Props) {
+export default function HomeScreen({ crops, activeCropId, onPick, lang }: Props) {
+  const ui = UI[lang];
   const active = crops.find((c) => c.id === activeCropId);
 
   return (
     <div className="screen">
-      <div className="section-h">🗺️ Pick your crop</div>
+      <div className="section-h">{ui.homePick}</div>
       <div className="crop-grid">
         {crops.map((crop) => {
           const isActive = crop.available && crop.id === activeCropId;
@@ -29,11 +32,11 @@ export default function HomeScreen({ crops, activeCropId, onPick }: Props) {
             >
               {!crop.available && <span className="lock">🔒</span>}
               <span className="emoji">{crop.emoji}</span>
-              <div className="name">{crop.name}</div>
+              <div className="name">{t(crop.name, lang)}</div>
               <div className="place">
                 {crop.available
-                  ? `${crop.region.name}, ${crop.region.country}`
-                  : "Coming soon"}
+                  ? `${crop.region.name}, ${t(crop.region.country, lang)}`
+                  : ui.comingSoon}
               </div>
             </button>
           );
@@ -43,11 +46,7 @@ export default function HomeScreen({ crops, activeCropId, onPick }: Props) {
       {active?.available && (
         <div className="banner">
           <span className="emoji">🚜</span>
-          <p>
-            You picked {active.name} in {active.region.name} — one of the best{" "}
-            {active.name.toLowerCase()}-growing spots in the world. Tap the Guide
-            tab to learn the basics.
-          </p>
+          <p>{ui.homeBanner(t(active.name, lang), active.region.name)}</p>
         </div>
       )}
     </div>

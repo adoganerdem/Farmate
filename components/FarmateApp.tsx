@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { Crop } from "@/lib/types";
+import { DEFAULT_LANG, t, UI, type Lang } from "@/lib/i18n";
 import HomeScreen from "./HomeScreen";
 import GuideScreen from "./GuideScreen";
 import PlanScreen from "./PlanScreen";
@@ -10,13 +11,14 @@ import FarmScreen from "./FarmScreen";
 
 type Screen = "home" | "guide" | "plan" | "grants" | "farm";
 
-const NAV: { id: Screen; icon: string; label: string }[] = [
-  { id: "home", icon: "🏠", label: "Home" },
-  { id: "guide", icon: "📖", label: "Guide" },
-  { id: "plan", icon: "💰", label: "Plan" },
-  { id: "grants", icon: "🏦", label: "Grants" },
-  { id: "farm", icon: "🌾", label: "My Farm" },
-];
+const NAV_ORDER: Screen[] = ["home", "guide", "plan", "grants", "farm"];
+const NAV_ICON: Record<Screen, string> = {
+  home: "🏠",
+  guide: "📖",
+  plan: "💰",
+  grants: "🏦",
+  farm: "🌾",
+};
 
 interface Props {
   crops: Crop[];
@@ -24,13 +26,30 @@ interface Props {
 }
 
 export default function FarmateApp({ crops, initialCropId }: Props) {
+  const [lang, setLang] = useState<Lang>(DEFAULT_LANG);
   const [screen, setScreen] = useState<Screen>("home");
   const [activeCropId, setActiveCropId] = useState(initialCropId);
   const [doneIds, setDoneIds] = useState<string[]>([]);
 
+  const ui = UI[lang];
   const activeCrop =
     crops.find((c) => c.id === activeCropId && c.available) ?? crops[0];
   const checklistKey = `farmate:checklist:${activeCrop.id}`;
+
+  // Restore the saved language once, on mount.
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("farmate:lang");
+      if (saved === "en" || saved === "tr") setLang(saved);
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
+  // Keep <html lang> in sync for accessibility.
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   // Load the saved checklist whenever the active crop changes.
   useEffect(() => {
@@ -42,6 +61,18 @@ export default function FarmateApp({ crops, initialCropId }: Props) {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeCrop.id]);
+
+  const toggleLang = () => {
+    setLang((prev) => {
+      const next: Lang = prev === "tr" ? "en" : "tr";
+      try {
+        window.localStorage.setItem("farmate:lang", next);
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
+  };
 
   const toggleStep = (stepId: string) => {
     setDoneIds((prev) => {
@@ -69,11 +100,21 @@ export default function FarmateApp({ crops, initialCropId }: Props) {
           <div className="logo">
             Farm<span>ate</span>
           </div>
-          <div className="streak">🔥 Day 1</div>
+          <div className="topbar-actions">
+            <button
+              type="button"
+              className="lang-toggle"
+              onClick={toggleLang}
+              aria-label="Change language"
+            >
+              🌐 {ui.langSwitchTo}
+            </button>
+            <div className="streak">{ui.streak(1)}</div>
+          </div>
         </div>
         <div className="greeting">
-          Welcome, new farmer!
-          <b>Let&apos;s grow something 🌱</b>
+          {ui.greetingHi}
+          <b>{ui.greetingGo}</b>
         </div>
       </div>
 
@@ -82,25 +123,31 @@ export default function FarmateApp({ crops, initialCropId }: Props) {
           crops={crops}
           activeCropId={activeCrop.id}
           onPick={pickCrop}
+          lang={lang}
         />
       )}
-      {screen === "guide" && <GuideScreen crop={activeCrop} />}
-      {screen === "plan" && <PlanScreen crop={activeCrop} />}
-      {screen === "grants" && <GrantsScreen crop={activeCrop} />}
+      {screen === "guide" && <GuideScreen crop={activeCrop} lang={lang} />}
+      {screen === "plan" && <PlanScreen crop={activeCrop} lang={lang} />}
+      {screen === "grants" && <GrantsScreen crop={activeCrop} lang={lang} />}
       {screen === "farm" && (
-        <FarmScreen crop={activeCrop} doneIds={doneIds} onToggle={toggleStep} />
+        <FarmScreen
+          crop={activeCrop}
+          doneIds={doneIds}
+          onToggle={toggleStep}
+          lang={lang}
+        />
       )}
 
       <nav className="navbar">
-        {NAV.map((item) => (
+        {NAV_ORDER.map((id) => (
           <button
-            key={item.id}
+            key={id}
             type="button"
-            className={"navbtn" + (screen === item.id ? " active" : "")}
-            onClick={() => setScreen(item.id)}
+            className={"navbtn" + (screen === id ? " active" : "")}
+            onClick={() => setScreen(id)}
           >
-            <span className="ic">{item.icon}</span>
-            <span className="lb">{item.label}</span>
+            <span className="ic">{NAV_ICON[id]}</span>
+            <span className="lb">{ui.nav[id]}</span>
           </button>
         ))}
       </nav>

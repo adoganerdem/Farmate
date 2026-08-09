@@ -1,14 +1,17 @@
 import type { Crop } from "@/lib/types";
+import { t, UI, type Lang } from "@/lib/i18n";
 
 interface Props {
   crop: Crop;
   doneIds: string[];
   onToggle: (stepId: string) => void;
+  lang: Lang;
 }
 
-export default function FarmScreen({ crop, doneIds, onToggle }: Props) {
+export default function FarmScreen({ crop, doneIds, onToggle, lang }: Props) {
   const detail = crop.detail;
   if (!detail) return null;
+  const ui = UI[lang];
 
   const { checklist, growthStages } = detail;
   const total = checklist.length;
@@ -18,19 +21,17 @@ export default function FarmScreen({ crop, doneIds, onToggle }: Props) {
 
   return (
     <div className="screen">
-      <div className="section-h">🌱 My Farm</div>
+      <div className="section-h">{ui.farmTitle}</div>
       <div className="plant-stage">
         <span className="plant-emoji">{done === 0 ? "🌱" : stage.emoji}</span>
-        <div className="plant-caption">{stage.caption}</div>
+        <div className="plant-caption">{t(stage.caption, lang)}</div>
         <div className="progress-bar">
           <div
             className="progress-fill"
             style={{ width: `${total ? (done / total) * 100 : 0}%` }}
           />
         </div>
-        <div className="progress-label">
-          {done} of {total} steps done
-        </div>
+        <div className="progress-label">{ui.progress(done, total)}</div>
       </div>
       <ul className="checklist">
         {checklist.map((step) => {
@@ -42,7 +43,7 @@ export default function FarmScreen({ crop, doneIds, onToggle }: Props) {
               onClick={() => onToggle(step.id)}
             >
               <div className="box">{isDone ? "✓" : ""}</div>
-              <span className="txt">{step.label}</span>
+              <span className="txt">{t(step.label, lang)}</span>
             </li>
           );
         })}

@@ -1,0 +1,173 @@
+// Internationalization for Farmate.
+//
+// Every user-facing string is either a `Localized` value (in the crop data) or
+// a key in the `UI` dictionary below. Adding a language = adding one more key to
+// `Localized` and one more entry to `UI`. Pilot ships English + Turkish.
+
+import type { IncentiveKind } from "./types";
+
+export type Lang = "en" | "tr";
+export const LANGS: Lang[] = ["en", "tr"];
+export const DEFAULT_LANG: Lang = "tr";
+
+/** A string available in every supported language. */
+export type Localized = Record<Lang, string>;
+
+/** Pick the string for the active language (falls back to English). */
+export function t(value: Localized, lang: Lang): string {
+  return value[lang] ?? value.en;
+}
+
+interface UIStrings {
+  greetingHi: string;
+  greetingGo: string;
+  streak: (day: number) => string;
+  /** Label on the language button = the language you'd switch TO. */
+  langSwitchTo: string;
+
+  nav: Record<"home" | "guide" | "plan" | "grants" | "farm", string>;
+  comingSoon: string;
+
+  homePick: string;
+  homeBanner: (crop: string, region: string) => string;
+
+  guideSuffix: string;
+  sourcePrefix: string;
+
+  planTitle: string;
+  planIntro: string;
+  planIncomeLabel: string;
+  planPerMonth: string;
+  planPriceLabel: (crop: string) => string;
+  planHint: (currency: string, min: string, max: string, yieldUnit: string) => string;
+  planCalc: string;
+  planResultTitle: string;
+  planTough: string;
+  planAvg: string;
+  planGood: string;
+  planToughNote: string;
+  planAvgNote: (region: string) => string;
+  planGoodNote: string;
+  planNotViable: string;
+  planUnits: (n: string, unit: string) => string;
+
+  grantsTitle: string;
+  grantsIntro: (crop: string, region: string) => string;
+  grantsKind: Record<IncentiveKind, string>;
+  grantsSponsored: string;
+  grantsLearnMore: string;
+  grantsFooter: string;
+
+  farmTitle: string;
+  progress: (done: number, total: number) => string;
+}
+
+export const UI: Record<Lang, UIStrings> = {
+  en: {
+    greetingHi: "Welcome, new farmer!",
+    greetingGo: "Let's grow something 🌱",
+    streak: (day) => `🔥 Day ${day}`,
+    langSwitchTo: "TR",
+
+    nav: { home: "Home", guide: "Guide", plan: "Plan", grants: "Grants", farm: "My Farm" },
+    comingSoon: "Coming soon",
+
+    homePick: "🗺️ Pick your crop",
+    homeBanner: (crop, region) =>
+      `You picked ${crop} in ${region} — one of the best ${crop.toLowerCase()}-growing spots in the world. Tap the Guide tab to learn the basics.`,
+
+    guideSuffix: "— the basics",
+    sourcePrefix: "Based on ",
+
+    planTitle: "💰 My Plan",
+    planIntro:
+      "🎯 Tell us your goal, we'll estimate how much land you'd need. These are *ballpark ranges*, not a promise — real results depend on your soil, weather, and management.",
+    planIncomeLabel: "Target monthly income",
+    planPerMonth: "/ mo",
+    planPriceLabel: (crop) => `Expected ${crop.toLowerCase()} price`,
+    planHint: (currency, min, max, yieldUnit) =>
+      `Prices here range ${currency}${min}–${currency}${max}/${yieldUnit}. Slide to test scenarios, and check today's local price before deciding.`,
+    planCalc: "Calculate my scope →",
+    planResultTitle: "📊 What this could take",
+    planTough: "🌧️ Tough season",
+    planAvg: "🌤️ Average season",
+    planGood: "☀️ Good season",
+    planToughNote: "Lower yield, lower price",
+    planAvgNote: (region) => `Typical ${region} yield & your price`,
+    planGoodNote: "Higher yield, higher price",
+    planNotViable: "Not viable at this price",
+    planUnits: (n, unit) => `${n} ${unit}s`,
+
+    grantsTitle: "🏦 Money & grants",
+    grantsIntro: (crop, region) =>
+      `Funding you may qualify for as a ${region} ${crop.toLowerCase()} beginner. Loans, grants, and cost-share from official programs — matched to your situation, not a generic list.`,
+    grantsKind: {
+      loan: "Loan",
+      grant: "Grant",
+      "cost-share": "Cost-share",
+      "tax-credit": "Tax credit",
+      insurance: "Insurance",
+    },
+    grantsSponsored: "Sponsored",
+    grantsLearnMore: "Learn more →",
+    grantsFooter:
+      "Programs, amounts, and eligibility change — always confirm the current terms on the official page. Educational only, not financial advice.",
+
+    farmTitle: "🌱 My Farm",
+    progress: (done, total) => `${done} of ${total} steps done`,
+  },
+
+  tr: {
+    greetingHi: "Hoş geldin, yeni çiftçi!",
+    greetingGo: "Hadi bir şeyler yetiştirelim 🌱",
+    streak: (day) => `🔥 ${day}. Gün`,
+    langSwitchTo: "EN",
+
+    nav: { home: "Ana Sayfa", guide: "Rehber", plan: "Plan", grants: "Destekler", farm: "Çiftliğim" },
+    comingSoon: "Yakında",
+
+    homePick: "🗺️ Ürününü seç",
+    homeBanner: (crop, region) =>
+      `${region}'da ${crop.toLowerCase()} seçtin — dünyanın en iyi ${crop.toLowerCase()} yetiştirme bölgelerinden biri. Temelleri öğrenmek için Rehber sekmesine dokun.`,
+
+    guideSuffix: "— temeller",
+    sourcePrefix: "Kaynak: ",
+
+    planTitle: "💰 Planım",
+    planIntro:
+      "🎯 Hedefini söyle, ne kadar araziye ihtiyacın olacağını tahmin edelim. Bunlar *kabaca aralıklardır*, bir söz değil — gerçek sonuç toprağına, havaya ve yönetimine bağlıdır.",
+    planIncomeLabel: "Hedef aylık gelir",
+    planPerMonth: "/ ay",
+    planPriceLabel: (crop) => `Beklenen ${crop.toLowerCase()} fiyatı`,
+    planHint: (currency, min, max, yieldUnit) =>
+      `Buradaki fiyatlar ${currency}${min}–${currency}${max}/${yieldUnit} aralığında. Senaryoları denemek için kaydır ve karar vermeden önce güncel yerel fiyata bak.`,
+    planCalc: "Ölçeğimi hesapla →",
+    planResultTitle: "📊 Bu ne kadar tutar",
+    planTough: "🌧️ Zor sezon",
+    planAvg: "🌤️ Ortalama sezon",
+    planGood: "☀️ İyi sezon",
+    planToughNote: "Düşük verim, düşük fiyat",
+    planAvgNote: (region) => `Tipik ${region} verimi ve senin fiyatın`,
+    planGoodNote: "Yüksek verim, yüksek fiyat",
+    planNotViable: "Bu fiyatta mümkün değil",
+    planUnits: (n, unit) => `${n} ${unit}`,
+
+    grantsTitle: "🏦 Para & destekler",
+    grantsIntro: (crop, region) =>
+      `${region}'da ${crop.toLowerCase()} yetiştiren bir yeni başlayan olarak alabileceğin destekler. Resmî programlardan krediler, hibeler ve maliyet paylaşımı — genel bir liste değil, senin durumuna göre.`,
+    grantsKind: {
+      loan: "Kredi",
+      grant: "Hibe",
+      "cost-share": "Katkı payı",
+      "tax-credit": "Vergi kredisi",
+      insurance: "Sigorta",
+    },
+    grantsSponsored: "Sponsorlu",
+    grantsLearnMore: "Detaylar →",
+    grantsFooter:
+      "Programlar, tutarlar ve uygunluk koşulları değişebilir — güncel şartları her zaman resmî sayfadan doğrula. Yalnızca bilgilendirme amaçlıdır, finansal tavsiye değildir.",
+
+    farmTitle: "🌱 Çiftliğim",
+    progress: (done, total) => `${total} adımdan ${done} tamam`,
+  },
+};
