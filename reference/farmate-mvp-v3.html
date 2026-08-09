@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>Farmate</title>
+<style>
+  :root{
+    --grass: #6fae4a;
+    --grass-deep: #4f8a34;
+    --grass-dark: #3a6626;
+    --milk: #fffaf0;
+    --milk-dim: #fff3d9;
+    --wheat: #f4c94c;
+    --wheat-deep: #e0a92c;
+    --apple: #e2584a;
+    --brown: #7a5a3a;
+    --ink: #3a3020;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none;}
+  html,body{margin:0;padding:0;}
+  body{
+    background: var(--milk);
+    color: var(--ink);
+    font-family: 'Trebuchet MS', 'Verdana', sans-serif;
+    min-height:100vh;
+  }
+  .app{
+    max-width:420px; margin:0 auto;
+    min-height:100vh;
+    background: var(--milk);
+    position:relative;
+    padding-bottom: 84px;
+    overflow:hidden;
+  }
+
+  /* ===== TOP BAR ===== */
+  .topbar{
+    background: var(--grass);
+    padding: 18px 20px 22px;
+    border-radius: 0 0 28px 28px;
+    position:relative;
+    overflow:hidden;
+  }
+  .topbar::after{
+    content:"";
+    position:absolute; bottom:-2px; left:0; right:0; height:14px;
+    background-image: radial-gradient(circle at 10px 0, var(--milk) 8px, transparent 9px);
+    background-size: 20px 14px;
+    background-repeat: repeat-x;
+  }
+  .topbar-row{ display:flex; align-items:center; justify-content:space-between; }
+  .logo{ font-size:22px; font-weight:900; color:#fff; letter-spacing:0.3px; }
+  .logo span{ color: var(--wheat); }
+  .streak{
+    background: rgba(255,255,255,0.22); color:#fff; font-weight:700; font-size:12.5px;
+    padding:6px 12px; border-radius:100px; display:flex; align-items:center; gap:5px;
+  }
+  .greeting{ color:#fff; font-size:15px; margin-top:14px; opacity:0.95; }
+  .greeting b{ font-size:19px; display:block; margin-top:2px; }
+
+  /* ===== SCREENS ===== */
+  .screen{ display:none; padding: 20px; animation: pop .25s ease; }
+  .screen.active{ display:block; }
+  @keyframes pop{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+
+  .section-h{ font-size:18px; font-weight:800; color:var(--grass-dark); margin: 4px 0 12px; display:flex; align-items:center; gap:8px;}
+
+  /* crop cards (home) */
+  .crop-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .crop-card{
+    background:#fff; border:3px solid var(--milk-dim); border-radius:20px;
+    padding:16px 12px; text-align:center; position:relative;
+    box-shadow: 0 4px 0 var(--milk-dim);
+  }
+  .crop-card.active{ border-color: var(--wheat); box-shadow: 0 4px 0 var(--wheat-deep); }
+  .crop-card .emoji{ font-size:38px; display:block; margin-bottom:6px; }
+  .crop-card .name{ font-weight:800; font-size:14px; }
+  .crop-card .place{ font-size:11px; color:#8a8065; margin-top:2px; }
+  .crop-card.locked{ opacity:0.55; }
+  .crop-card .lock{ position:absolute; top:10px; right:10px; font-size:14px; }
+
+  .banner{
+    background: var(--wheat); border-radius:18px; padding:16px 18px; margin-top:16px;
+    display:flex; align-items:center; gap:12px;
+  }
+  .banner .emoji{ font-size:30px; }
+  .banner p{ margin:0; font-size:13px; font-weight:700; color:var(--ink); line-height:1.4; }
+
+  /* guide screen - icon cards instead of tables */
+  .icon-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px; }
+  .icon-card{
+    background:#fff; border-radius:18px; padding:16px 14px;
+    box-shadow: 0 3px 0 var(--milk-dim);
+    text-align:center;
+  }
+  .icon-card .emoji{ font-size:28px; }
+  .icon-card .label{ font-size:11px; color:#9a8f6f; margin-top:6px; font-weight:700; text-transform:uppercase; letter-spacing:0.3px; }
+  .icon-card .value{ font-size:15px; font-weight:800; color:var(--grass-dark); margin-top:3px; }
+
+  .tip-card{
+    background: #fff; border-left:6px solid var(--apple); border-radius:14px;
+    padding:14px 16px; font-size:13px; line-height:1.55; color:var(--ink);
+    box-shadow: 0 3px 0 var(--milk-dim);
+  }
+  .tip-card b{ color:var(--apple); }
+
+  /* my farm screen - checklist + growing plant */
+  .plant-stage{
+    background: linear-gradient(180deg, #eaf6e0 0%, var(--milk) 100%);
+    border-radius:22px; padding: 22px 0 14px; text-align:center; margin-bottom:18px;
+    position:relative; overflow:hidden;
+  }
+  .plant-emoji{ font-size:64px; display:block; transition: transform .3s; }
+  .plant-caption{ font-weight:800; color:var(--grass-dark); font-size:14px; margin-top:6px; }
+  .progress-bar{ background:#e3ddc7; height:12px; border-radius:100px; margin:14px 24px 2px; overflow:hidden; }
+  .progress-fill{ background: var(--grass); height:100%; border-radius:100px; width:0%; transition: width .4s ease; }
+  .progress-label{ font-size:11.5px; color:#8a8065; font-weight:700; }
+
+  .checklist{ list-style:none; margin:0; padding:0; }
+  .checklist li{
+    display:flex; align-items:center; gap:12px;
+    background:#fff; border-radius:16px; padding:13px 14px; margin-bottom:10px;
+    box-shadow: 0 2px 0 var(--milk-dim);
+    font-size:13.5px; font-weight:600; color:var(--ink);
+    cursor:pointer;
+  }
+  .checklist li .box{
+    width:26px; height:26px; border-radius:50%; border:2.5px solid var(--grass);
+    flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:14px; color:#fff;
+  }
+  .checklist li.done{ opacity:0.6; }
+  .checklist li.done .box{ background:var(--grass); }
+  .checklist li.done span.txt{ text-decoration: line-through; }
+
+  /* bottom nav */
+  .navbar{
+    position:absolute; left:0; right:0; bottom:0;
+    background:#fff; border-radius: 24px 24px 0 0;
+    box-shadow: 0 -4px 14px rgba(58,48,32,0.08);
+    display:flex; padding: 10px 10px 14px;
+  }
+  .navbtn{
+    flex:1; text-align:center; background:none; border:none; padding:8px 0;
+    font-family:inherit; color:#b3a888; cursor:pointer;
+  }
+  .navbtn .ic{ font-size:21px; display:block; }
+  .navbtn .lb{ font-size:10px; font-weight:800; margin-top:3px; }
+  .navbtn.active{ color: var(--grass-dark); }
+  .navbtn.active .ic{ transform: translateY(-2px) scale(1.1); display:inline-block; }
+
+  .source-note{
+    font-size:10.5px; color:#a89e82; text-align:center; margin-top:6px; padding: 0 10px; line-height:1.5;
+  }
+
+  /* plan screen */
+  .plan-card{
+    background:#fff; border-radius:20px; padding:18px 18px 20px;
+    box-shadow: 0 3px 0 var(--milk-dim);
+  }
+  .plan-label{ font-size:12px; font-weight:800; color:var(--grass-dark); text-transform:uppercase; letter-spacing:0.3px; display:block; }
+  .plan-input-row{
+    display:flex; align-items:center; background:var(--milk); border-radius:14px; margin-top:8px; padding:10px 14px;
+  }
+  .plan-prefix, .plan-suffix{ font-size:15px; font-weight:800; color:#b3a888; }
+  .plan-input{
+    flex:1; border:none; background:none; font-size:22px; font-weight:900; color:var(--ink);
+    font-family:inherit; padding:0 8px; outline:none; width:100%;
+  }
+  .slider-row{ display:flex; align-items:center; gap:10px; margin-top:8px; }
+  .slider-row input[type=range]{ flex:1; accent-color: var(--grass); }
+  .slider-val{ font-size:13px; font-weight:800; color:var(--grass-dark); min-width:64px; text-align:right; }
+  .plan-hint{ font-size:11px; color:#a89e82; margin-top:6px; line-height:1.5; }
+  .calc-btn{
+    width:100%; margin-top:18px; background:var(--wheat); border:none; border-radius:14px;
+    padding:14px; font-family:inherit; font-size:14.5px; font-weight:900; color:var(--ink);
+    box-shadow: 0 3px 0 var(--wheat-deep);
+  }
+  .scenario-card{
+    background:#fff; border-radius:16px; padding:14px 16px; margin-bottom:10px;
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    box-shadow: 0 2px 0 var(--milk-dim); border-left:6px solid var(--grass);
+  }
+  .scenario-card.conservative{ border-left-color: var(--apple); }
+  .scenario-card.good{ border-left-color: var(--wheat-deep); }
+  .scenario-name{ font-size:13px; font-weight:700; color:var(--ink); flex:1; }
+  .scenario-acres{ font-size:17px; font-weight:900; color:var(--grass-dark); text-align:right; }
+  .scenario-note{ font-size:9.5px; color:#a89e82; text-align:right; margin-top:2px; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="topbar">
+    <div class="topbar-row">
+      <div class="logo">Farm<span>ate</span></div>
+      <div class="streak">🔥 Day 1</div>
+    </div>
+    <div class="greeting">Welcome, new farmer!<b>Let's grow something 🌱</b></div>
+  </div>
+
+  <!-- HOME -->
+  <div class="screen active" id="screen-home">
+    <div class="section-h">🗺️ Pick your crop</div>
+    <div class="crop-grid">
+      <div class="crop-card active" onclick="goTo('guide')">
+        <span class="emoji">🌽</span>
+        <div class="name">Corn</div>
+        <div class="place">Iowa, USA</div>
+      </div>
+      <div class="crop-card locked">
+        <span class="lock">🔒</span>
+        <span class="emoji">🫘</span>
+        <div class="name">Soybeans</div>
+        <div class="place">Coming soon</div>
+      </div>
+      <div class="crop-card locked">
+        <span class="lock">🔒</span>
+        <span class="emoji">🐖</span>
+        <div class="name">Hogs</div>
+        <div class="place">Coming soon</div>
+      </div>
+      <div class="crop-card locked">
+        <span class="lock">🔒</span>
+        <span class="emoji">🍎</span>
+        <div class="name">Apples</div>
+        <div class="place">Coming soon</div>
+      </div>
+    </div>
+    <div class="banner">
+      <span class="emoji">🚜</span>
+      <p>You picked Corn in Iowa — one of the best corn-growing spots in the world. Tap the Guide tab to learn the basics.</p>
+    </div>
+  </div>
+
+  <!-- GUIDE -->
+  <div class="screen" id="screen-guide">
+    <div class="section-h">🌽 Corn — the basics</div>
+    <div class="icon-grid">
+      <div class="icon-card"><div class="emoji">📅</div><div class="label">Plant when</div><div class="value">Mid Apr – Mid May</div></div>
+      <div class="icon-card"><div class="emoji">🌡️</div><div class="label">Soil temp</div><div class="value">Above 50°F</div></div>
+      <div class="icon-card"><div class="emoji">⏳</div><div class="label">Grows in</div><div class="value">100–120 days</div></div>
+      <div class="icon-card"><div class="emoji">🌾</div><div class="label">Harvest</div><div class="value">Late Sep – Oct</div></div>
+    </div>
+    <div class="tip-card">🧑‍🌾 <b>Farmer tip:</b> Don't go by the calendar alone — stick your hand (or a thermometer) in the soil. Once it's steady above 50°F, it's go time. Planting a little early beats planting late.</div>
+    <div class="source-note">Based on USDA &amp; Iowa State University Extension guidance.</div>
+  </div>
+
+  <!-- MY FARM -->
+  <div class="screen" id="screen-farm">
+    <div class="section-h">🌱 My Farm</div>
+    <div class="plant-stage">
+      <span class="plant-emoji" id="plantEmoji">🌱</span>
+      <div class="plant-caption" id="plantCaption">Just getting started!</div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-label" id="progressLabel">0 of 5 steps done</div>
+    </div>
+    <ul class="checklist" id="checklist">
+      <li onclick="toggleStep(this)"><div class="box"></div><span class="txt">Get a soil test done</span></li>
+      <li onclick="toggleStep(this)"><div class="box"></div><span class="txt">Check my soil temperature</span></li>
+      <li onclick="toggleStep(this)"><div class="box"></div><span class="txt">Pick my seed</span></li>
+      <li onclick="toggleStep(this)"><div class="box"></div><span class="txt">Plant when soil is ready</span></li>
+      <li onclick="toggleStep(this)"><div class="box"></div><span class="txt">Check my field every week</span></li>
+    </ul>
+  </div>
+
+  <!-- PLAN -->
+  <div class="screen" id="screen-plan">
+    <div class="section-h">💰 My Plan</div>
+    <div class="tip-card" style="border-left-color:var(--grass);">🎯 Tell us your goal, we'll estimate how much land you'd need. These are <b>ballpark ranges</b>, not a promise — real results depend on your soil, weather, and management.</div>
+
+    <div class="plan-card">
+      <label class="plan-label">Target monthly income</label>
+      <div class="plan-input-row">
+        <span class="plan-prefix">$</span>
+        <input type="number" id="goalInput" class="plan-input" value="4000" min="0" step="100">
+        <span class="plan-suffix">/ mo</span>
+      </div>
+
+      <label class="plan-label" style="margin-top:16px;">Expected corn price</label>
+      <div class="slider-row">
+        <input type="range" id="priceSlider" min="3.00" max="5.50" step="0.10" value="4.20">
+        <span class="slider-val" id="priceVal">$4.20/bu</span>
+      </div>
+      <div class="plan-hint">Recent cash corn prices have ranged roughly $3.50–$5.00/bushel — slide to test scenarios, and check today's local price before deciding.</div>
+
+      <button class="calc-btn" onclick="calcPlan()">Calculate my scope →</button>
+    </div>
+
+    <div id="planResult" style="display:none;">
+      <div class="section-h" style="margin-top:22px;">📊 What this could take</div>
+      <div class="scenario-card conservative">
+        <div class="scenario-name">🌧️ Tough season</div>
+        <div><div class="scenario-acres" id="acresLow">–</div><div class="scenario-note">Lower yield, lower price</div></div>
+      </div>
+      <div class="scenario-card average">
+        <div class="scenario-name">🌤️ Average season</div>
+        <div><div class="scenario-acres" id="acresMid">–</div><div class="scenario-note">Typical Iowa yield &amp; your price</div></div>
+      </div>
+      <div class="scenario-card good">
+        <div class="scenario-name">☀️ Good season</div>
+        <div><div class="scenario-acres" id="acresHigh">–</div><div class="scenario-note">Higher yield, higher price</div></div>
+      </div>
+      <div class="source-note" style="margin-top:14px;">Based on Iowa State University Extension's 2026 estimated corn production costs (~$679/acre) and a ~200 bu/acre trend yield. Not financial advice — a starting point for your own planning.</div>
+    </div>
+  </div>
+
+  <div class="navbar">
+    <button class="navbtn active" id="nav-home" onclick="goTo('home')"><span class="ic">🏠</span><span class="lb">Home</span></button>
+    <button class="navbtn" id="nav-guide" onclick="goTo('guide')"><span class="ic">📖</span><span class="lb">Guide</span></button>
+    <button class="navbtn" id="nav-plan" onclick="goTo('plan')"><span class="ic">💰</span><span class="lb">Plan</span></button>
+    <button class="navbtn" id="nav-farm" onclick="goTo('farm')"><span class="ic">🌾</span><span class="lb">My Farm</span></button>
+  </div>
+</div>
+
+<script>
+  function goTo(name){
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen-' + name).classList.add('active');
+    document.querySelectorAll('.navbtn').forEach(b => b.classList.remove('active'));
+    document.getElementById('nav-' + name).classList.add('active');
+  }
+
+  const stages = ['🌱','🌿','🌾','🌽','🌽'];
+  const captions = [
+    'Just getting started!',
+    'Nice, roots are going down.',
+    'Halfway there — keep going!',
+    'Almost ready to plant!',
+    'You did it — ready to grow! 🎉'
+  ];
+
+  function toggleStep(li){
+    li.classList.toggle('done');
+    const total = document.querySelectorAll('#checklist li').length;
+    const done = document.querySelectorAll('#checklist li.done').length;
+    document.getElementById('progressFill').style.width = (done/total*100) + '%';
+    document.getElementById('progressLabel').textContent = done + ' of ' + total + ' steps done';
+    const idx = Math.max(0, done - 1);
+    document.getElementById('plantEmoji').textContent = done === 0 ? '🌱' : stages[idx];
+    document.getElementById('plantCaption').textContent = done === 0 ? captions[0] : captions[idx];
+  }
+
+  // ===== PLAN CALCULATOR =====
+  // Source: ISU Extension "Estimated Costs of Crop Production in Iowa – 2026"
+  const COST_PER_ACRE = 679;       // 2026 ISU estimate, corn following soybeans, statewide avg
+  const YIELD_MID = 200;           // bu/acre, Iowa trend yield ballpark
+  const YIELD_LOW = 170;
+  const YIELD_HIGH = 225;
+
+  const priceSlider = document.getElementById('priceSlider');
+  priceSlider.addEventListener('input', () => {
+    document.getElementById('priceVal').textContent = '$' + parseFloat(priceSlider.value).toFixed(2) + '/bu';
+  });
+
+  function acresNeeded(monthlyGoal, yieldBuAcre, pricePerBu){
+    const annualGoal = monthlyGoal * 12;
+    const profitPerAcre = (yieldBuAcre * pricePerBu) - COST_PER_ACRE;
+    if (profitPerAcre <= 0) return null;
+    return Math.ceil(annualGoal / profitPerAcre);
+  }
+
+  function calcPlan(){
+    const goal = parseFloat(document.getElementById('goalInput').value) || 0;
+    const price = parseFloat(priceSlider.value);
+    const lowPrice = Math.max(3.00, price - 0.40);
+    const highPrice = price + 0.40;
+
+    const low = acresNeeded(goal, YIELD_LOW, lowPrice);
+    const mid = acresNeeded(goal, YIELD_MID, price);
+    const high = acresNeeded(goal, YIELD_HIGH, highPrice);
+
+    document.getElementById('acresLow').textContent = low ? low.toLocaleString() + ' acres' : 'Not viable at this price';
+    document.getElementById('acresMid').textContent = mid ? mid.toLocaleString() + ' acres' : 'Not viable at this price';
+    document.getElementById('acresHigh').textContent = high ? high.toLocaleString() + ' acres' : 'Not viable at this price';
+    document.getElementById('planResult').style.display = 'block';
+
+    // Save the farmer's plan so it's still here next time they open the app
+    try {
+      window.storage && window.storage.set('plan:goal', JSON.stringify({ goal, price }), false);
+    } catch (e) { /* storage unavailable, plan just won't persist */ }
+  }
+
+  // Restore a saved plan on load, if any
+  (async function restorePlan(){
+    try {
+      if (!window.storage) return;
+      const saved = await window.storage.get('plan:goal', false);
+      if (saved && saved.value) {
+        const data = JSON.parse(saved.value);
+        document.getElementById('goalInput').value = data.goal;
+        priceSlider.value = data.price;
+        document.getElementById('priceVal').textContent = '$' + parseFloat(data.price).toFixed(2) + '/bu';
+        calcPlan();
+      }
+    } catch (e) { /* no saved plan yet */ }
+  })();
+</script>
+</body>
+</html>

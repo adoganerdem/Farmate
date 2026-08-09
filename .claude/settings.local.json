@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "PowerShell(node --version)",
+      "PowerShell(npm --version)",
+      "PowerShell($paths = @\\(\"$env:ProgramFiles\\\\nodejs\\\\node.exe\", \"${env:ProgramFiles\\(x86\\)}\\\\nodejs\\\\node.exe\", \"$env:LOCALAPPDATA\\\\Programs\\\\nodejs\\\\node.exe\", \"$env:APPDATA\\\\npm\\\\node.exe\", \"$env:LOCALAPPDATA\\\\fnm\\\\node.exe\", \"$env:USERPROFILE\\\\scoop\\\\shims\\\\node.exe\"\\); foreach \\($p in $paths\\) { if \\(Test-Path $p\\) { Write-Output \"FOUND: $p\" } }; Get-Command nvm,fnm,volta,winget -ErrorAction SilentlyContinue | Select-Object Name,Source)",
+      "PowerShell(winget install OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements --silent)",
+      "PowerShell($nodeExe = \"$env:ProgramFiles\\\\nodejs\\\\node.exe\"; $npmCmd = \"$env:ProgramFiles\\\\nodejs\\\\npm.cmd\"; if \\(Test-Path $nodeExe\\) { Write-Output \"node path exists:\"; & $nodeExe --version; & $npmCmd --version } else { Write-Output \"not at default path; trying PATH:\"; node --version })",
+      "PowerShell(New-Item -ItemType Directory -Force \"C:\\\\Users\\\\asus\\\\OneDrive\\\\Desktop\\\\Farmate\\\\reference\")",
+      "PowerShell(Move-Item \"C:\\\\Users\\\\asus\\\\OneDrive\\\\Desktop\\\\Farmate\\\\farmate-roadmap.md\" \"C:\\\\Users\\\\asus\\\\OneDrive\\\\Desktop\\\\Farmate\\\\reference\\\\\" -Force)",
+      "PowerShell(Move-Item \"C:\\\\Users\\\\asus\\\\OneDrive\\\\Desktop\\\\Farmate\\\\farmate-mvp-v3.html\" \"C:\\\\Users\\\\asus\\\\OneDrive\\\\Desktop\\\\Farmate\\\\reference\\\\\" -Force)",
+      "PowerShell($root = \"C:\\\\Users\\\\asus\\\\OneDrive\\\\Desktop\\\\Farmate\"; $app = \"$root\\\\farmate-app\"; Get-ChildItem -Path $app -Force | ForEach-Object { Move-Item -LiteralPath $_.FullName -Destination $root -Force }; Remove-Item -LiteralPath $app -Recurse -Force; Get-ChildItem -Path $root -Force | Select-Object Name)",
+      "PowerShell($env:Path = \"$env:ProgramFiles\\\\nodejs;\" + $env:Path; Set-Location \"C:\\\\Users\\\\asus\\\\OneDrive\\\\Desktop\\\\Farmate\"; npm run dev)",
+      "WebSearch",
+      "PowerShell(git -C \"C:\\\\Users\\\\asus\\\\OneDrive\\\\Desktop\\\\Farmate\" config user.name)",
+      "PowerShell(git -C \"C:\\\\Users\\\\asus\\\\OneDrive\\\\Desktop\\\\Farmate\" config user.email)"
+    ]
+  }
+}
