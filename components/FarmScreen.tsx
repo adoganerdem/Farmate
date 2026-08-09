@@ -18,10 +18,17 @@ export default function FarmScreen({ crop, doneIds, onToggle, lang }: Props) {
   const done = doneIds.length;
   const stageIdx = Math.max(0, done - 1);
   const stage = growthStages[Math.min(stageIdx, growthStages.length - 1)];
+  const complete = total > 0 && done === total;
 
   return (
     <div className="screen">
       <div className="section-h">{ui.farmTitle}</div>
+      {complete && (
+        <div className="badge-card">
+          <div className="badge-title">{ui.farmBadgeTitle}</div>
+          <p className="badge-body">{ui.farmBadgeBody}</p>
+        </div>
+      )}
       <div className="plant-stage">
         <span className="plant-emoji">{done === 0 ? "🌱" : stage.emoji}</span>
         <div className="plant-caption">{t(stage.caption, lang)}</div>

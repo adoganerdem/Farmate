@@ -82,6 +82,8 @@ interface UIStrings {
 
   farmTitle: string;
   progress: (done: number, total: number) => string;
+  farmBadgeTitle: string;
+  farmBadgeBody: string;
 }
 
 export const UI: Record<Lang, UIStrings> = {
@@ -163,6 +165,8 @@ export const UI: Record<Lang, UIStrings> = {
 
     farmTitle: "🌱 My Farm",
     progress: (done, total) => `${done} of ${total} steps done`,
+    farmBadgeTitle: "🏅 First steps complete!",
+    farmBadgeBody: "You finished every starting task. You're ready to get growing — nice work!",
   },
 
   tr: {
@@ -243,5 +247,7 @@ export const UI: Record<Lang, UIStrings> = {
 
     farmTitle: "🌱 Çiftliğim",
     progress: (done, total) => `${total} adımdan ${done} tamam`,
+    farmBadgeTitle: "🏅 İlk adımlar tamam!",
+    farmBadgeBody: "Bütün başlangıç görevlerini bitirdin. Artık yetiştirmeye hazırsın — eline sağlık!",
   },
 };
