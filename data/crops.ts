@@ -50,6 +50,89 @@ const cornIowa: Crop = {
         url: "https://crops.extension.iastate.edu/",
       },
     },
+    calendar: {
+      stages: [
+        {
+          id: "soil-prep",
+          emoji: "🧪",
+          kind: "prep",
+          title: { en: "Prepare & test the soil", tr: "Toprağı hazırla ve test et" },
+          window: { en: "March – early April", tr: "Mart – Nisan başı" },
+          tasks: [
+            { en: "Take soil samples and send for a test", tr: "Toprak örneği al ve teste gönder" },
+            { en: "Plan lime & fertilizer from the results", tr: "Sonuca göre kireç ve gübreyi planla" },
+            { en: "Prepare the field / seedbed", tr: "Tarlayı / tohum yatağını hazırla" },
+          ],
+        },
+        {
+          id: "planting",
+          emoji: "🌱",
+          kind: "plant",
+          title: { en: "Planting", tr: "Ekim" },
+          window: { en: "Mid April – mid May", tr: "Nisan ortası – Mayıs ortası" },
+          tasks: [
+            { en: "Wait until soil is steadily above 50°F", tr: "Toprak istikrarlı biçimde 10°C üstüne çıksın" },
+            { en: "Plant at the right depth and spacing", tr: "Doğru derinlik ve sıklıkta ek" },
+            { en: "Aim for your target plant population", tr: "Hedef bitki sıklığını tuttur" },
+          ],
+        },
+        {
+          id: "emergence",
+          emoji: "🌿",
+          kind: "grow",
+          title: { en: "Emergence & early growth", tr: "Çıkış ve erken büyüme" },
+          window: { en: "May – June", tr: "Mayıs – Haziran" },
+          tasks: [
+            { en: "Scout weekly for weeds and pests", tr: "Haftalık yabancı ot ve zararlı taraması yap" },
+            { en: "Control weeds early", tr: "Yabancı otları erken kontrol et" },
+            { en: "Side-dress nitrogen if your plan calls for it", tr: "Planın gerektiriyorsa üst gübre (azot) ver" },
+          ],
+        },
+        {
+          id: "pollination",
+          emoji: "☀️",
+          kind: "protect",
+          title: { en: "Pollination (tassel & silk)", tr: "Döllenme (püskül ve ipek)" },
+          window: { en: "July", tr: "Temmuz" },
+          tasks: [
+            { en: "This is the most water-sensitive stage", tr: "Suya en duyarlı dönem burasıdır" },
+            { en: "Watch for heat and drought stress", tr: "Sıcak ve kuraklık stresine dikkat et" },
+            { en: "Scout for disease and insects", tr: "Hastalık ve böcek taraması yap" },
+          ],
+        },
+        {
+          id: "grain-fill",
+          emoji: "🌽",
+          kind: "grow",
+          title: { en: "Grain fill & maturity", tr: "Dane dolumu ve olgunlaşma" },
+          window: { en: "August – September", tr: "Ağustos – Eylül" },
+          tasks: [
+            { en: "Keep scouting for late-season disease", tr: "Geç sezon hastalıkları için taramayı sürdür" },
+            { en: "Track grain moisture as it dries down", tr: "Kuruma sürecinde dane nemini takip et" },
+            { en: "Line up storage or a buyer", tr: "Depolama ya da alıcı ayarla" },
+          ],
+        },
+        {
+          id: "harvest",
+          emoji: "🚜",
+          kind: "harvest",
+          title: { en: "Harvest", tr: "Hasat" },
+          window: { en: "Late September – October", tr: "Eylül sonu – Ekim" },
+          tasks: [
+            { en: "Harvest around 20–25% grain moisture", tr: "Yaklaşık %20–25 dane neminde hasat et" },
+            { en: "Dry grain to ~15% for safe storage", tr: "Güvenli depolama için ~%15'e kadar kurut" },
+            { en: "Record your yield for next year", tr: "Gelecek yıl için verimini kaydet" },
+          ],
+        },
+      ],
+      source: {
+        label: {
+          en: "Iowa State University Extension — corn growth & management",
+          tr: "Iowa State University Extension — mısır gelişimi ve yönetimi",
+        },
+        url: "https://crops.extension.iastate.edu/encyclopedia/corn-growth-stages",
+      },
+    },
     plan: {
       currency: "$",
       unit: { en: "acre", tr: "akr" },

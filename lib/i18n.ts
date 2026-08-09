@@ -32,6 +32,7 @@ interface UIStrings {
   homeBanner: (crop: string, region: string) => string;
 
   guideSuffix: string;
+  guideCalendarTitle: string;
   sourcePrefix: string;
 
   planTitle: string;
@@ -77,6 +78,7 @@ export const UI: Record<Lang, UIStrings> = {
       `You picked ${crop} in ${region} — one of the best ${crop.toLowerCase()}-growing spots in the world. Tap the Guide tab to learn the basics.`,
 
     guideSuffix: "— the basics",
+    guideCalendarTitle: "🗓️ Season calendar",
     sourcePrefix: "Based on ",
 
     planTitle: "💰 My Plan",
@@ -131,6 +133,7 @@ export const UI: Record<Lang, UIStrings> = {
       `${region}'da ${crop.toLowerCase()} seçtin — dünyanın en iyi ${crop.toLowerCase()} yetiştirme bölgelerinden biri. Temelleri öğrenmek için Rehber sekmesine dokun.`,
 
     guideSuffix: "— temeller",
+    guideCalendarTitle: "🗓️ Sezon takvimi",
     sourcePrefix: "Kaynak: ",
 
     planTitle: "💰 Planım",

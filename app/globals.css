@@ -506,6 +506,92 @@ body {
   margin-top: 2px;
 }
 
+/* guide season timeline */
+.timeline {
+  list-style: none;
+  margin: 8px 0 12px;
+  padding: 0;
+  position: relative;
+}
+.tl-item {
+  position: relative;
+  padding: 0 0 16px 46px;
+}
+.tl-item::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 6px;
+  bottom: -6px;
+  width: 2px;
+  background: #e6dfc9;
+}
+.tl-item:last-child::before {
+  display: none;
+}
+.tl-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--grass);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  box-shadow: 0 2px 0 var(--milk-dim);
+  z-index: 1;
+}
+.tl-item.prep .tl-dot {
+  border-color: var(--brown);
+}
+.tl-item.plant .tl-dot {
+  border-color: var(--grass);
+}
+.tl-item.grow .tl-dot {
+  border-color: var(--grass-deep);
+}
+.tl-item.protect .tl-dot {
+  border-color: var(--apple);
+}
+.tl-item.harvest .tl-dot {
+  border-color: var(--wheat-deep);
+}
+.tl-body {
+  background: #fff;
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: 0 2px 0 var(--milk-dim);
+}
+.tl-title {
+  font-weight: 800;
+  font-size: 13.5px;
+  color: var(--grass-dark);
+}
+.tl-window {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #9a8f6f;
+  background: var(--milk-dim);
+  padding: 3px 8px;
+  border-radius: 100px;
+  margin-top: 5px;
+}
+.tl-tasks {
+  margin: 8px 0 0;
+  padding-left: 16px;
+}
+.tl-tasks li {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
 /* grants / incentives screen */
 .grant-card {
   background: #fff;

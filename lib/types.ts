@@ -90,11 +90,30 @@ export interface Incentive {
   sponsorship: Sponsorship;
 }
 
+/** One phase of the growing season, shown on the Guide timeline. */
+export type SeasonKind = "prep" | "plant" | "grow" | "protect" | "harvest";
+
+export interface SeasonStage {
+  id: string;
+  emoji: string;
+  kind: SeasonKind;
+  title: Localized;
+  /** When this phase happens, e.g. { en: "Mid Apr – Mid May", tr: "..." }. */
+  window: Localized;
+  /** A few concrete beginner tasks for the phase. */
+  tasks: Localized[];
+}
+
 /** Full teaching content for an available crop. */
 export interface CropDetail {
   guide: {
     facts: GuideFact[];
     tip: GuideTip;
+    source: Source;
+  };
+  /** Season timeline from soil prep to harvest. */
+  calendar: {
+    stages: SeasonStage[];
     source: Source;
   };
   plan: PlanModel;

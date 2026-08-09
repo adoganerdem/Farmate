@@ -36,6 +36,41 @@ export default function GuideScreen({ crop, lang }: { crop: Crop; lang: Lang }) 
         )}
         .
       </div>
+
+      <div className="section-h" style={{ marginTop: 22 }}>
+        {ui.guideCalendarTitle}
+      </div>
+      <ol className="timeline">
+        {detail.calendar.stages.map((stage) => (
+          <li className={`tl-item ${stage.kind}`} key={stage.id}>
+            <span className="tl-dot">{stage.emoji}</span>
+            <div className="tl-body">
+              <div className="tl-title">{t(stage.title, lang)}</div>
+              <span className="tl-window">{t(stage.window, lang)}</span>
+              <ul className="tl-tasks">
+                {stage.tasks.map((task, i) => (
+                  <li key={i}>{t(task, lang)}</li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div className="source-note">
+        {ui.sourcePrefix}
+        {detail.calendar.source.url ? (
+          <a
+            href={detail.calendar.source.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t(detail.calendar.source.label, lang)}
+          </a>
+        ) : (
+          t(detail.calendar.source.label, lang)
+        )}
+        .
+      </div>
     </div>
   );
 }
