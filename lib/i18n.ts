@@ -52,6 +52,14 @@ interface UIStrings {
   planNotViable: string;
   planUnits: (n: string, unit: string) => string;
 
+  budgetTitle: (unit: string) => string;
+  budgetIntro: string;
+  budgetCostLabel: string;
+  budgetRevenueLabel: string;
+  budgetProfitLabel: string;
+  budgetReference: (currency: string, amount: string, unit: string) => string;
+  budgetReset: string;
+
   grantsTitle: string;
   grantsIntro: (crop: string, region: string) => string;
   grantsKind: Record<IncentiveKind, string>;
@@ -99,6 +107,16 @@ export const UI: Record<Lang, UIStrings> = {
     planGoodNote: "Higher yield, higher price",
     planNotViable: "Not viable at this price",
     planUnits: (n, unit) => `${n} ${unit}s`,
+
+    budgetTitle: (unit) => `🧾 Budget per ${unit}`,
+    budgetIntro:
+      "Editable starting estimates — put in your own numbers as you get real quotes. Land rent starts at 0 because it varies a lot.",
+    budgetCostLabel: "Total cost",
+    budgetRevenueLabel: "Revenue (avg yield × price)",
+    budgetProfitLabel: "Profit",
+    budgetReference: (currency, amount, unit) =>
+      `Iowa State's estimate, for comparison: ~${currency}${amount}/${unit} (excludes land).`,
+    budgetReset: "↺ Reset to defaults",
 
     grantsTitle: "🏦 Money & grants",
     grantsIntro: (crop, region) =>
@@ -154,6 +172,16 @@ export const UI: Record<Lang, UIStrings> = {
     planGoodNote: "Yüksek verim, yüksek fiyat",
     planNotViable: "Bu fiyatta mümkün değil",
     planUnits: (n, unit) => `${n} ${unit}`,
+
+    budgetTitle: (unit) => `🧾 ${unit.charAt(0).toLocaleUpperCase("tr-TR") + unit.slice(1)} başına bütçe`,
+    budgetIntro:
+      "Düzenlenebilir başlangıç tahminleri — gerçek fiyatları öğrendikçe kendi rakamlarını gir. Arazi kirası çok değiştiği için 0'dan başlar.",
+    budgetCostLabel: "Toplam maliyet",
+    budgetRevenueLabel: "Gelir (ort. verim × fiyat)",
+    budgetProfitLabel: "Kâr",
+    budgetReference: (currency, amount, unit) =>
+      `Karşılaştırma için Iowa State tahmini: ~${currency}${amount}/${unit} (arazi hariç).`,
+    budgetReset: "↺ Varsayılanlara dön",
 
     grantsTitle: "🏦 Para & destekler",
     grantsIntro: (crop, region) =>

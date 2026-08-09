@@ -35,21 +35,33 @@ function compute(plan: PlanModel, goal: number, price: number): Result {
   };
 }
 
+function defaultBudget(plan: PlanModel | undefined): Record<string, number> {
+  const m: Record<string, number> = {};
+  (plan?.budgetLines ?? []).forEach((l) => {
+    m[l.id] = l.amount;
+  });
+  return m;
+}
+
 export default function PlanScreen({ crop, lang }: { crop: Crop; lang: Lang }) {
   const plan = crop.detail?.plan;
   const ui = UI[lang];
-  const storageKey = `farmate:plan:${crop.id}`;
   const locale = lang === "tr" ? "tr-TR" : "en-US";
+  const planKey = `farmate:plan:${crop.id}`;
+  const budgetKey = `farmate:budget:${crop.id}`;
 
   const [goal, setGoal] = useState(4000);
   const [price, setPrice] = useState(plan?.price.default ?? 0);
   const [result, setResult] = useState<Result | null>(null);
+  const [amounts, setAmounts] = useState<Record<string, number>>(() =>
+    defaultBudget(plan)
+  );
 
-  // Restore a saved plan on mount, if any.
+  // Restore saved plan + budget on mount / crop change.
   useEffect(() => {
     if (!plan) return;
     try {
-      const saved = window.localStorage.getItem(storageKey);
+      const saved = window.localStorage.getItem(planKey);
       if (saved) {
         const data = JSON.parse(saved) as { goal: number; price: number };
         setGoal(data.goal);
@@ -59,6 +71,20 @@ export default function PlanScreen({ crop, lang }: { crop: Crop; lang: Lang }) {
     } catch {
       /* no saved plan yet */
     }
+
+    const base = defaultBudget(plan);
+    try {
+      const savedB = window.localStorage.getItem(budgetKey);
+      if (savedB) {
+        const parsed = JSON.parse(savedB) as Record<string, number>;
+        plan.budgetLines.forEach((l) => {
+          if (typeof parsed[l.id] === "number") base[l.id] = parsed[l.id];
+        });
+      }
+    } catch {
+      /* no saved budget yet */
+    }
+    setAmounts(base);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [crop.id]);
 
@@ -66,19 +92,49 @@ export default function PlanScreen({ crop, lang }: { crop: Crop; lang: Lang }) {
 
   const unitLabel = t(plan.unit, lang);
   const fmtPrice = (p: number) => `${plan.currency}${p.toFixed(2)}/${plan.yieldUnit}`;
+  const money = (n: number) =>
+    `${plan.currency}${Math.round(n).toLocaleString(locale)}`;
 
   const onCalculate = () => {
     const next = compute(plan, goal, price);
     setResult(next);
     try {
-      window.localStorage.setItem(storageKey, JSON.stringify({ goal, price }));
+      window.localStorage.setItem(planKey, JSON.stringify({ goal, price }));
     } catch {
       /* storage unavailable, plan just won't persist */
     }
   };
 
+  const updateAmount = (id: string, value: number) => {
+    setAmounts((prev) => {
+      const next = { ...prev, [id]: value };
+      try {
+        window.localStorage.setItem(budgetKey, JSON.stringify(next));
+      } catch {
+        /* storage unavailable */
+      }
+      return next;
+    });
+  };
+
+  const resetBudget = () => {
+    setAmounts(defaultBudget(plan));
+    try {
+      window.localStorage.removeItem(budgetKey);
+    } catch {
+      /* ignore */
+    }
+  };
+
   const scenarioText = (n: Scenario) =>
     n === null ? ui.planNotViable : ui.planUnits(n.toLocaleString(locale), unitLabel);
+
+  const totalCost = plan.budgetLines.reduce(
+    (sum, l) => sum + (amounts[l.id] ?? 0),
+    0
+  );
+  const revenue = plan.yield.mid * price;
+  const profit = revenue - totalCost;
 
   return (
     <div className="screen">
@@ -169,6 +225,63 @@ export default function PlanScreen({ crop, lang }: { crop: Crop; lang: Lang }) {
           </div>
         </div>
       )}
+
+      <div className="section-h" style={{ marginTop: 22 }}>
+        {ui.budgetTitle(unitLabel)}
+      </div>
+      <div className="plan-card">
+        <div className="plan-hint" style={{ marginTop: 0, marginBottom: 6 }}>
+          {ui.budgetIntro}
+        </div>
+
+        {plan.budgetLines.map((line) => (
+          <div className="budget-row" key={line.id}>
+            <span className="budget-label">{t(line.label, lang)}</span>
+            <span className="budget-amount">
+              <span className="cur">{plan.currency}</span>
+              <input
+                type="number"
+                className="budget-input"
+                value={amounts[line.id] ?? 0}
+                min={0}
+                step={5}
+                onChange={(e) =>
+                  updateAmount(line.id, parseFloat(e.target.value) || 0)
+                }
+              />
+            </span>
+          </div>
+        ))}
+
+        <div className="budget-summary">
+          <div className="budget-sum total">
+            <span>{ui.budgetCostLabel}</span>
+            <span className="val">{money(totalCost)}</span>
+          </div>
+          <div className="budget-sum">
+            <span>{ui.budgetRevenueLabel}</span>
+            <span className="val">{money(revenue)}</span>
+          </div>
+          <div className="budget-sum total">
+            <span>{ui.budgetProfitLabel}</span>
+            <span
+              className={
+                "val " + (profit >= 0 ? "budget-profit-pos" : "budget-profit-neg")
+              }
+            >
+              {money(profit)}
+            </span>
+          </div>
+        </div>
+
+        <button className="budget-reset" onClick={resetBudget}>
+          {ui.budgetReset}
+        </button>
+      </div>
+      <div className="source-note">
+        {ui.budgetReference(plan.currency, plan.costPerUnit.toLocaleString(locale), unitLabel)}{" "}
+        {t(plan.disclaimer, lang)}
+      </div>
     </div>
   );
 }

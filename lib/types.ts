@@ -47,6 +47,16 @@ export interface GrowthStage {
 }
 
 /**
+ * One editable budget line (cost per land unit). These are *starting estimates*
+ * the farmer overrides with real numbers — not official per-category figures.
+ */
+export interface BudgetLine {
+  id: string;
+  label: Localized;
+  amount: number;
+}
+
+/**
  * Income-goal → land-scope calculator (roadmap Phase 2 [Core]).
  * Everything is a range: we never show a single confident number.
  */
@@ -54,8 +64,10 @@ export interface PlanModel {
   currency: string; // "$"
   unit: Localized; // land unit, e.g. { en: "acre", tr: "akr" }
   yieldUnit: string; // e.g. "bu" (bushel)
-  /** Estimated production cost per land unit. */
+  /** Official reference: total estimated production cost per land unit (excl. land). */
   costPerUnit: number;
+  /** Editable starting-estimate budget lines summing ~costPerUnit. */
+  budgetLines: BudgetLine[];
   /** Yield per land unit — tough / typical / good season. */
   yield: { low: number; mid: number; high: number };
   /** Sale price per yield unit; user slides within [min, max]. */

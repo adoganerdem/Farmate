@@ -138,8 +138,22 @@ const cornIowa: Crop = {
       unit: { en: "acre", tr: "akr" },
       yieldUnit: "bu",
       // ISU Extension "Estimated Costs of Crop Production in Iowa – 2026",
-      // corn following soybeans, statewide average.
+      // corn following soybeans, statewide average (excludes land).
       costPerUnit: 679,
+      // Editable starting estimates — NOT official per-category figures. The
+      // farmer replaces these with real quotes. Non-rent lines sum to ~$679 so
+      // the default total matches the ISU reference; land rent starts at 0.
+      budgetLines: [
+        { id: "seed", label: { en: "Seed", tr: "Tohum" }, amount: 125 },
+        { id: "fertilizer", label: { en: "Fertilizer & lime", tr: "Gübre ve kireç" }, amount: 175 },
+        { id: "chemicals", label: { en: "Chemicals (herbicide/insecticide)", tr: "İlaç (herbisit/insektisit)" }, amount: 80 },
+        { id: "insurance", label: { en: "Crop insurance", tr: "Ürün sigortası" }, amount: 30 },
+        { id: "machinery", label: { en: "Machinery & fuel", tr: "Makine ve yakıt" }, amount: 130 },
+        { id: "repairs", label: { en: "Repairs", tr: "Bakım-onarım" }, amount: 45 },
+        { id: "labor", label: { en: "Labor", tr: "İşçilik" }, amount: 40 },
+        { id: "misc", label: { en: "Misc. & interest", tr: "Diğer ve faiz" }, amount: 54 },
+        { id: "rent", label: { en: "Land rent (if renting)", tr: "Arazi kirası (kiralıyorsan)" }, amount: 0 },
+      ],
       // bu/acre — Iowa trend-yield ballpark.
       yield: { low: 170, mid: 200, high: 225 },
       price: { min: 3.0, max: 5.5, default: 4.2, step: 0.1 },

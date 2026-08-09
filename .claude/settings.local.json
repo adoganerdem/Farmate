@@ -18,7 +18,8 @@
       "PowerShell($env:Path = \"$env:ProgramFiles\\\\nodejs;\" + $env:Path; Set-Location \"C:\\\\Users\\\\asus\\\\OneDrive\\\\Desktop\\\\Farmate\"; npx tsc --noEmit; if \\($?\\) { Write-Output \"TYPECHECK OK\" })",
       "PowerShell(git -C $repo add -A)",
       "PowerShell(git -C $repo log --oneline)",
-      "PowerShell($repo = \"C:\\\\Users\\\\asus\\\\OneDrive\\\\Desktop\\\\Farmate\")"
+      "PowerShell($repo = \"C:\\\\Users\\\\asus\\\\OneDrive\\\\Desktop\\\\Farmate\")",
+      "WebFetch(domain:www.extension.iastate.edu)"
     ]
   }
 }
