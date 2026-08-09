@@ -96,6 +96,9 @@ export interface Incentive {
   goodFor: Localized;
   /** Range/label only — never a promised figure. Optional. */
   amountLabel?: Localized;
+  /** Official hard cap in `currency` units, if the program has one (e.g. 50000).
+   *  Lets features compute "covers ~N acres" without hardcoding the figure. */
+  capAmount?: number;
   /** Official program page (roadmap: official sources only). */
   source: Source;
   /** Paid placements must be flagged distinctly from organic (roadmap §4). */

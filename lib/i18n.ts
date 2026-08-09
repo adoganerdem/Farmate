@@ -60,6 +60,11 @@ interface UIStrings {
   budgetReference: (currency: string, amount: string, unit: string) => string;
   budgetReset: string;
 
+  fundingTitle: string;
+  fundingBody: (loan: string, cap: string, n: string, unit: string) => string;
+  fundingHint: string;
+  fundingCta: string;
+
   grantsTitle: string;
   grantsIntro: (crop: string, region: string) => string;
   grantsKind: Record<IncentiveKind, string>;
@@ -117,6 +122,13 @@ export const UI: Record<Lang, UIStrings> = {
     budgetReference: (currency, amount, unit) =>
       `Iowa State's estimate, for comparison: ~${currency}${amount}/${unit} (excludes land).`,
     budgetReset: "↺ Reset to defaults",
+
+    fundingTitle: "💵 Funding your start",
+    fundingBody: (loan, cap, n, unit) =>
+      `At your current budget, a ${cap} ${loan} could cover the operating costs for about ${n} ${unit}s.`,
+    fundingHint:
+      "Cost-share and grants can lower that per-acre cost; ownership loans help you buy the land itself.",
+    fundingCta: "See all funding →",
 
     grantsTitle: "🏦 Money & grants",
     grantsIntro: (crop, region) =>
@@ -182,6 +194,13 @@ export const UI: Record<Lang, UIStrings> = {
     budgetReference: (currency, amount, unit) =>
       `Karşılaştırma için Iowa State tahmini: ~${currency}${amount}/${unit} (arazi hariç).`,
     budgetReset: "↺ Varsayılanlara dön",
+
+    fundingTitle: "💵 Başlangıç finansmanı",
+    fundingBody: (loan, cap, n, unit) =>
+      `Mevcut bütçenle, ${cap} tutarındaki bir ${loan} yaklaşık ${n} ${unit}ın işletme masrafını karşılayabilir.`,
+    fundingHint:
+      "Maliyet paylaşımı ve hibeler akr başına maliyeti düşürebilir; arazi kredileri de toprağı satın almana yardım eder.",
+    fundingCta: "Tüm destekleri gör →",
 
     grantsTitle: "🏦 Para & destekler",
     grantsIntro: (crop, region) =>

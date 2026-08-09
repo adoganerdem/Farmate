@@ -127,7 +127,13 @@ export default function FarmateApp({ crops, initialCropId }: Props) {
         />
       )}
       {screen === "guide" && <GuideScreen crop={activeCrop} lang={lang} />}
-      {screen === "plan" && <PlanScreen crop={activeCrop} lang={lang} />}
+      {screen === "plan" && (
+        <PlanScreen
+          crop={activeCrop}
+          lang={lang}
+          onNavigate={(s) => setScreen(s as Screen)}
+        />
+      )}
       {screen === "grants" && <GrantsScreen crop={activeCrop} lang={lang} />}
       {screen === "farm" && (
         <FarmScreen

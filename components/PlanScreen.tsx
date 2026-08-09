@@ -43,7 +43,13 @@ function defaultBudget(plan: PlanModel | undefined): Record<string, number> {
   return m;
 }
 
-export default function PlanScreen({ crop, lang }: { crop: Crop; lang: Lang }) {
+interface PlanScreenProps {
+  crop: Crop;
+  lang: Lang;
+  onNavigate: (screen: string) => void;
+}
+
+export default function PlanScreen({ crop, lang, onNavigate }: PlanScreenProps) {
   const plan = crop.detail?.plan;
   const ui = UI[lang];
   const locale = lang === "tr" ? "tr-TR" : "en-US";
@@ -135,6 +141,15 @@ export default function PlanScreen({ crop, lang }: { crop: Crop; lang: Lang }) {
   );
   const revenue = plan.yield.mid * price;
   const profit = revenue - totalCost;
+
+  // Bridge to the Grants tab: how far the capped microloan stretches at this budget.
+  const capLoan = crop.detail?.incentives.find(
+    (i) => typeof i.capAmount === "number"
+  );
+  const acresCovered =
+    capLoan?.capAmount && totalCost > 0
+      ? Math.floor(capLoan.capAmount / totalCost)
+      : 0;
 
   return (
     <div className="screen">
@@ -282,6 +297,31 @@ export default function PlanScreen({ crop, lang }: { crop: Crop; lang: Lang }) {
         {ui.budgetReference(plan.currency, plan.costPerUnit.toLocaleString(locale), unitLabel)}{" "}
         {t(plan.disclaimer, lang)}
       </div>
+
+      {capLoan?.capAmount && (
+        <>
+          <div className="section-h" style={{ marginTop: 22 }}>
+            {ui.fundingTitle}
+          </div>
+          <div className="funding-card">
+            <p className="funding-body">
+              {ui.fundingBody(
+                t(capLoan.name, lang),
+                `${plan.currency}${capLoan.capAmount.toLocaleString(locale)}`,
+                acresCovered.toLocaleString(locale),
+                unitLabel
+              )}
+            </p>
+            <p className="funding-hint">{ui.fundingHint}</p>
+            <button
+              className="funding-cta"
+              onClick={() => onNavigate("grants")}
+            >
+              {ui.fundingCta}
+            </button>
+          </div>
+        </>
+      )}
     </div>
   );
 }

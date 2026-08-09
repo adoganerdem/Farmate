@@ -206,6 +206,7 @@ const cornIowa: Crop = {
           tr: "Çoğu zaman yeni bir çiftçinin gerçekten alabileceği ilk kredidir. Başlangıç çiftçilerinde faiz %5 ile sınırlıdır.",
         },
         amountLabel: { en: "Up to $50,000", tr: "50.000 $'a kadar" },
+        capAmount: 50000,
         source: {
           label: {
             en: "USDA FSA — Microloan Programs",
