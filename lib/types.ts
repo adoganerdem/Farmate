@@ -146,6 +146,12 @@ export interface CropDetail {
     stages: SeasonStage[];
     source: Source;
   };
+  /** Land & soil suitability (informational; points to NRCS Web Soil Survey). */
+  soil: {
+    facts: GuideFact[];
+    note: Localized;
+    source: Source;
+  };
   plan: PlanModel;
   checklist: ChecklistStep[];
   growthStages: GrowthStage[];

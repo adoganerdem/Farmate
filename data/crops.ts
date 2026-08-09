@@ -219,6 +219,41 @@ const cornIowa: Crop = {
         url: "https://crops.extension.iastate.edu/encyclopedia/corn-growth-stages",
       },
     },
+    soil: {
+      facts: [
+        {
+          emoji: "🟤",
+          label: { en: "Soil type", tr: "Toprak tipi" },
+          value: { en: "Deep, well-drained loam", tr: "Derin, iyi drenajlı tın" },
+        },
+        {
+          emoji: "⚗️",
+          label: { en: "Ideal pH", tr: "İdeal pH" },
+          value: { en: "6.0 – 6.8", tr: "6,0 – 6,8" },
+        },
+        {
+          emoji: "💧",
+          label: { en: "Drainage", tr: "Drenaj" },
+          value: { en: "Tile if wet", tr: "Islaksa drenaj" },
+        },
+        {
+          emoji: "📐",
+          label: { en: "Slope", tr: "Eğim" },
+          value: { en: "Gentle is best", tr: "Hafif eğim ideal" },
+        },
+      ],
+      note: {
+        en: "Corn does best on deep, well-drained soils; wet fields may need tile drainage. To see the soil type, drainage, and productivity of a specific piece of land, look it up free on the USDA NRCS Web Soil Survey.",
+        tr: "Mısır derin ve iyi drenajlı topraklarda en iyi verir; ıslak tarlalar drenaj (tile) gerektirebilir. Belirli bir arazinin toprak tipini, drenajını ve verimliliğini görmek için USDA NRCS Web Soil Survey üzerinden ücretsiz sorgulayabilirsin.",
+      },
+      source: {
+        label: {
+          en: "USDA NRCS — Web Soil Survey",
+          tr: "USDA NRCS — Web Soil Survey",
+        },
+        url: "https://websoilsurvey.nrcs.usda.gov/",
+      },
+    },
     plan: {
       currency: "$",
       unit: { en: "acre", tr: "akr" },

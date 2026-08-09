@@ -71,6 +71,36 @@ export default function GuideScreen({ crop, lang }: { crop: Crop; lang: Lang }) 
         )}
         .
       </div>
+
+      <div className="section-h" style={{ marginTop: 22 }}>
+        {ui.guideSoilTitle}
+      </div>
+      <div className="icon-grid">
+        {detail.soil.facts.map((fact) => (
+          <div className="icon-card" key={fact.label.en}>
+            <div className="emoji">{fact.emoji}</div>
+            <div className="label">{t(fact.label, lang)}</div>
+            <div className="value">{t(fact.value, lang)}</div>
+          </div>
+        ))}
+      </div>
+      <div className="tip-card" style={{ borderLeftColor: "var(--brown)" }}>
+        🌍 {t(detail.soil.note, lang)}
+      </div>
+      {detail.soil.source.url && (
+        <a
+          className="soil-cta"
+          href={detail.soil.source.url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {ui.guideSoilCheck}
+        </a>
+      )}
+      <div className="source-note">
+        {ui.sourcePrefix}
+        {t(detail.soil.source.label, lang)}.
+      </div>
     </div>
   );
 }
