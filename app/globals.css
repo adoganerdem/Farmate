@@ -2,9 +2,9 @@
    Palette: grass green, milk white, wheat yellow, sparing apple-red accents. */
 
 :root {
-  --grass: #6fae4a;
-  --grass-deep: #4f8a34;
-  --grass-dark: #3a6626;
+  --grass: #5fa03f;
+  --grass-deep: #47842c;
+  --grass-dark: #345c22;
   --milk: #fffaf0;
   --milk-dim: #fff3d9;
   --wheat: #f4c94c;
@@ -53,12 +53,12 @@ body {
 .topbar::after {
   content: "";
   position: absolute;
-  bottom: -2px;
+  bottom: -1px;
   left: 0;
   right: 0;
-  height: 14px;
-  background-image: radial-gradient(circle at 10px 0, var(--milk) 8px, transparent 9px);
-  background-size: 20px 14px;
+  height: 18px;
+  background-image: radial-gradient(circle at 15px 0, var(--milk) 12px, transparent 13px);
+  background-size: 30px 18px;
   background-repeat: repeat-x;
 }
 .topbar-row {
