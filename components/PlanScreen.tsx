@@ -3,6 +3,13 @@
 import { useEffect, useState } from "react";
 import type { Crop, PlanModel } from "@/lib/types";
 import { t, UI, type Lang } from "@/lib/i18n";
+import {
+  areaCount,
+  perAreaRate,
+  toPerAcre,
+  unitLabel as unitLabelFn,
+  type AreaUnit,
+} from "@/lib/units";
 import { emphasize } from "./emphasize";
 
 type Scenario = number | null;
@@ -46,10 +53,16 @@ function defaultBudget(plan: PlanModel | undefined): Record<string, number> {
 interface PlanScreenProps {
   crop: Crop;
   lang: Lang;
+  areaUnit: AreaUnit;
   onNavigate: (screen: string) => void;
 }
 
-export default function PlanScreen({ crop, lang, onNavigate }: PlanScreenProps) {
+export default function PlanScreen({
+  crop,
+  lang,
+  areaUnit,
+  onNavigate,
+}: PlanScreenProps) {
   const plan = crop.detail?.plan;
   const ui = UI[lang];
   const locale = lang === "tr" ? "tr-TR" : "en-US";
@@ -111,10 +124,15 @@ export default function PlanScreen({ crop, lang, onNavigate }: PlanScreenProps) 
 
   if (!plan) return null;
 
-  const unitLabel = t(plan.unit, lang);
+  const areaLabel = unitLabelFn(areaUnit, lang); // singular, for "$/acre"
+  const areaLabelPlural = unitLabelFn(areaUnit, lang, true); // for counts
   const fmtPrice = (p: number) => `${plan.currency}${p.toFixed(2)}/${plan.yieldUnit}`;
   const money = (n: number) =>
     `${plan.currency}${Math.round(n).toLocaleString(locale)}`;
+  // Area helpers: data is per canonical acre; display converts to the chosen unit.
+  const moneyArea = (perAcre: number) => money(perAreaRate(perAcre, areaUnit));
+  const countArea = (acres: number) =>
+    Math.round(areaCount(acres, areaUnit)).toLocaleString(locale);
 
   const onCalculate = () => {
     const next = compute(plan, goal, price);
@@ -162,7 +180,7 @@ export default function PlanScreen({ crop, lang, onNavigate }: PlanScreenProps) 
   };
 
   const scenarioText = (n: Scenario) =>
-    n === null ? ui.planNotViable : ui.planUnits(n.toLocaleString(locale), unitLabel);
+    n === null ? ui.planNotViable : ui.planUnits(countArea(n), areaLabelPlural);
 
   const totalCost = plan.budgetLines.reduce(
     (sum, l) => sum + (amounts[l.id] ?? 0),
@@ -321,24 +339,30 @@ export default function PlanScreen({ crop, lang, onNavigate }: PlanScreenProps) 
           <div className="program-card">
             <p className="program-line">
               {ui.programFundable(
-                fundOwn.toLocaleString(locale),
-                fundWithLoan.toLocaleString(locale),
+                countArea(fundOwn),
+                countArea(fundWithLoan),
                 capLoan ? t(capLoan.name, lang) : "",
-                unitLabel
+                areaLabelPlural
               )}
             </p>
             <p className={"program-warn " + (profitIfRent < 0 ? "bad" : "ok")}>
               {profitIfRent < 0
                 ? ui.programRentWarn(
                     plan.currency,
-                    plan.landRentPerUnit.toLocaleString(locale),
-                    Math.round(-profitIfRent).toLocaleString(locale),
-                    unitLabel
+                    Math.round(
+                      perAreaRate(plan.landRentPerUnit, areaUnit)
+                    ).toLocaleString(locale),
+                    Math.round(
+                      perAreaRate(-profitIfRent, areaUnit)
+                    ).toLocaleString(locale),
+                    areaLabel
                   )
                 : ui.programRentOk(
                     plan.currency,
-                    Math.round(profitIfRent).toLocaleString(locale),
-                    unitLabel
+                    Math.round(
+                      perAreaRate(profitIfRent, areaUnit)
+                    ).toLocaleString(locale),
+                    areaLabel
                   )}
             </p>
 
@@ -346,9 +370,9 @@ export default function PlanScreen({ crop, lang, onNavigate }: PlanScreenProps) 
             <ol className="ladder">
               {ui
                 .programPhases(
-                  fundOwn.toLocaleString(locale),
-                  result.mid != null ? result.mid.toLocaleString(locale) : "—",
-                  unitLabel
+                  countArea(fundOwn),
+                  result.mid != null ? countArea(result.mid) : "—",
+                  areaLabelPlural
                 )
                 .map((ph, i) => (
                   <li className={"ladder-item p" + i} key={i}>
@@ -400,7 +424,7 @@ export default function PlanScreen({ crop, lang, onNavigate }: PlanScreenProps) 
       )}
 
       <div className="section-h" style={{ marginTop: 22 }}>
-        {ui.budgetTitle(unitLabel)}
+        {ui.budgetTitle(areaLabel)}
       </div>
       <div className="plan-card">
         <div className="plan-hint" style={{ marginTop: 0, marginBottom: 6 }}>
@@ -420,11 +444,14 @@ export default function PlanScreen({ crop, lang, onNavigate }: PlanScreenProps) 
               <input
                 type="number"
                 className="budget-input"
-                value={amounts[line.id] ?? 0}
+                value={Math.round(perAreaRate(amounts[line.id] ?? 0, areaUnit))}
                 min={0}
                 step={5}
                 onChange={(e) =>
-                  updateAmount(line.id, parseFloat(e.target.value) || 0)
+                  updateAmount(
+                    line.id,
+                    toPerAcre(parseFloat(e.target.value) || 0, areaUnit)
+                  )
                 }
               />
             </span>
@@ -433,11 +460,14 @@ export default function PlanScreen({ crop, lang, onNavigate }: PlanScreenProps) 
               <input
                 type="number"
                 className="budget-input"
-                value={actuals[line.id] ?? 0}
+                value={Math.round(perAreaRate(actuals[line.id] ?? 0, areaUnit))}
                 min={0}
                 step={5}
                 onChange={(e) =>
-                  updateActual(line.id, parseFloat(e.target.value) || 0)
+                  updateActual(
+                    line.id,
+                    toPerAcre(parseFloat(e.target.value) || 0, areaUnit)
+                  )
                 }
               />
             </span>
@@ -447,11 +477,11 @@ export default function PlanScreen({ crop, lang, onNavigate }: PlanScreenProps) 
         <div className="budget-summary">
           <div className="budget-sum total">
             <span>{ui.budgetCostLabel}</span>
-            <span className="val">{money(totalCost)}</span>
+            <span className="val">{moneyArea(totalCost)}</span>
           </div>
           <div className="budget-sum">
             <span>{ui.budgetActualLabel}</span>
-            <span className="val">{money(totalActual)}</span>
+            <span className="val">{moneyArea(totalActual)}</span>
           </div>
           <div className="budget-sum total">
             <span>{ui.budgetRemainingLabel}</span>
@@ -461,12 +491,12 @@ export default function PlanScreen({ crop, lang, onNavigate }: PlanScreenProps) 
                 (remaining >= 0 ? "budget-profit-pos" : "budget-profit-neg")
               }
             >
-              {money(remaining)}
+              {moneyArea(remaining)}
             </span>
           </div>
           <div className="budget-sum" style={{ marginTop: 6 }}>
             <span>{ui.budgetRevenueLabel}</span>
-            <span className="val">{money(revenue)}</span>
+            <span className="val">{moneyArea(revenue)}</span>
           </div>
           <div className="budget-sum total">
             <span>{ui.budgetProfitLabel}</span>
@@ -475,7 +505,7 @@ export default function PlanScreen({ crop, lang, onNavigate }: PlanScreenProps) 
                 "val " + (profit >= 0 ? "budget-profit-pos" : "budget-profit-neg")
               }
             >
-              {money(profit)}
+              {moneyArea(profit)}
             </span>
           </div>
         </div>
@@ -485,7 +515,11 @@ export default function PlanScreen({ crop, lang, onNavigate }: PlanScreenProps) 
         </button>
       </div>
       <div className="source-note">
-        {ui.budgetReference(plan.currency, plan.costPerUnit.toLocaleString(locale), unitLabel)}{" "}
+        {ui.budgetReference(
+          plan.currency,
+          Math.round(perAreaRate(plan.costPerUnit, areaUnit)).toLocaleString(locale),
+          areaLabel
+        )}{" "}
         {t(plan.disclaimer, lang)}
       </div>
 
@@ -499,8 +533,8 @@ export default function PlanScreen({ crop, lang, onNavigate }: PlanScreenProps) 
               {ui.fundingBody(
                 t(capLoan.name, lang),
                 `${plan.currency}${capLoan.capAmount.toLocaleString(locale)}`,
-                acresCovered.toLocaleString(locale),
-                unitLabel
+                countArea(acresCovered),
+                areaLabelPlural
               )}
             </p>
             <p className="funding-hint">{ui.fundingHint}</p>

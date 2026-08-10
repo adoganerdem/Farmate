@@ -145,14 +145,14 @@ export const UI: Record<Lang, UIStrings> = {
     planAvgNote: (region) => `Typical ${region} yield & your price`,
     planGoodNote: "Higher yield, higher price",
     planNotViable: "Not viable at this price",
-    planUnits: (n, unit) => `${n} ${unit}s`,
+    planUnits: (n, unit) => `${n} ${unit}`,
 
     capitalLabel: "Capital I have to start",
     programTitle: "🚜 Your realistic start",
     programFundable: (own, withLoan, loan, unit) =>
-      `With this you can fund operating costs for about ${own} ${unit}s on land you own or borrow — around ${withLoan} ${unit}s if you add a ${loan}.`,
+      `With this you can fund operating costs for about ${own} ${unit} on land you own or borrow — around ${withLoan} ${unit} if you add a ${loan}.`,
     programRentWarn: (currency, rent, loss, unit) =>
-      `⚠️ Careful: cash rent runs about ${currency}${rent}/${unit}. At today's thin margins, cash-renting can LOSE around ${currency}${loss}/${unit} — so your first ${unit}s should be family/owned or on favorable terms, not full-price rent.`,
+      `⚠️ Careful: cash rent runs about ${currency}${rent}/${unit}. At today's thin margins, cash-renting can LOSE around ${currency}${loss}/${unit} — so start on family/owned land or favorable terms, not full-price rent.`,
     programRentOk: (currency, margin, unit) =>
       `Even cash-renting leaves about ${currency}${margin}/${unit} at these numbers — but keep a cushion.`,
     programLadderTitle: "Your path to the goal",
@@ -165,7 +165,7 @@ export const UI: Record<Lang, UIStrings> = {
       {
         tag: "Phase 1",
         title: "First harvest (year 1)",
-        body: `Grow your first ~${start} ${unit}s. Fill in the Actual column as you spend to learn your real costs and yields. Goal: prove you can do it — break even or a small profit.`,
+        body: `Grow your first ~${start} ${unit}. Fill in the Actual column as you spend to learn your real costs and yields. Goal: prove you can do it — break even or a small profit.`,
       },
       {
         tag: "Phase 2",
@@ -175,7 +175,7 @@ export const UI: Record<Lang, UIStrings> = {
       {
         tag: "Phase 3",
         title: "Scale to the goal (year 5+)",
-        body: `Reach roughly ${target} ${unit}s — the scale your income goal needs. Owning land or diversifying can help you hit it with less.`,
+        body: `Reach roughly ${target} ${unit} — the scale your income goal needs. Owning land or diversifying can help you hit it with less.`,
       },
     ],
     programTimeline:
@@ -198,7 +198,7 @@ export const UI: Record<Lang, UIStrings> = {
 
     fundingTitle: "💵 Funding your start",
     fundingBody: (loan, cap, n, unit) =>
-      `At your current budget, a ${cap} ${loan} could cover the operating costs for about ${n} ${unit}s.`,
+      `At your current budget, a ${cap} ${loan} could cover the operating costs for about ${n} ${unit}.`,
     fundingHint:
       "Cost-share and grants can lower that per-acre cost; ownership loans help you buy the land itself.",
     fundingCta: "See all funding →",
@@ -270,9 +270,9 @@ export const UI: Record<Lang, UIStrings> = {
     capitalLabel: "Başlangıç için elimdeki sermaye",
     programTitle: "🚜 Gerçekçi başlangıç",
     programFundable: (own, withLoan, loan, unit) =>
-      `Bununla, kendi ya da ödünç toprakta yaklaşık ${own} ${unit}ın işletme masrafını karşılayabilirsin — bir ${loan} eklersen ~${withLoan} ${unit}a çıkar.`,
+      `Bununla, kendi ya da ödünç toprakta yaklaşık ${own} ${unit} için işletme masrafını karşılayabilirsin — bir ${loan} eklersen ~${withLoan} ${unit} olur.`,
     programRentWarn: (currency, rent, loss, unit) =>
-      `⚠️ Dikkat: nakit kira ~${currency}${rent}/${unit} civarı. Bugünkü ince marjlarda tam kira ödeyip ekmek ${unit} başına ~${currency}${loss} ZARAR ettirebilir — yani ilk ${unit}ların aile/kendi arazin ya da uygun koşullu olsun, tam fiyat kira değil.`,
+      `⚠️ Dikkat: nakit kira ~${currency}${rent}/${unit} civarı. Bugünkü ince marjlarda tam kira ödeyip ekmek ${unit} başına ~${currency}${loss} ZARAR ettirebilir — yani aile/kendi arazinle ya da uygun koşullu toprakla başla, tam fiyat kira değil.`,
     programRentOk: (currency, margin, unit) =>
       `Bu rakamlarda tam kira ödesen bile ${unit} başına ~${currency}${margin} kalıyor — yine de yastığını koru.`,
     programLadderTitle: "Hedefe giden yol",
@@ -285,7 +285,7 @@ export const UI: Record<Lang, UIStrings> = {
       {
         tag: "Faz 1",
         title: "İlk hasat (1. yıl)",
-        body: `İlk ~${start} ${unit}ını ek. Harcadıkça 'Gerçek' sütununu doldurup gerçek maliyet ve verimini öğren. Hedef: yapabildiğini kanıtlamak — başabaş ya da küçük kâr.`,
+        body: `İlk sezon ~${start} ${unit} ek. Harcadıkça 'Gerçek' sütununu doldurup gerçek maliyet ve verimini öğren. Hedef: yapabildiğini kanıtlamak — başabaş ya da küçük kâr.`,
       },
       {
         tag: "Faz 2",
@@ -295,7 +295,7 @@ export const UI: Record<Lang, UIStrings> = {
       {
         tag: "Faz 3",
         title: "Hedefe ölçekle (5. yıl+)",
-        body: `Yaklaşık ${target} ${unit}a ulaş — gelir hedefinin gerektirdiği ölçek. Kendi araziine sahip olmak ya da çeşitlendirmek, buna daha azıyla ulaşmanı sağlar.`,
+        body: `Yaklaşık ${target} ${unit} seviyesine ulaş — gelir hedefinin gerektirdiği ölçek. Kendi araziine sahip olmak ya da çeşitlendirmek, buna daha azıyla ulaşmanı sağlar.`,
       },
     ],
     programTimeline:
@@ -318,7 +318,7 @@ export const UI: Record<Lang, UIStrings> = {
 
     fundingTitle: "💵 Başlangıç finansmanı",
     fundingBody: (loan, cap, n, unit) =>
-      `Mevcut bütçenle, ${cap} tutarındaki bir ${loan} yaklaşık ${n} ${unit}ın işletme masrafını karşılayabilir.`,
+      `Mevcut bütçenle, ${cap} tutarındaki bir ${loan} yaklaşık ${n} ${unit} için işletme masrafını karşılayabilir.`,
     fundingHint:
       "Maliyet paylaşımı ve hibeler akr başına maliyeti düşürebilir; arazi kredileri de toprağı satın almana yardım eder.",
     fundingCta: "Tüm destekleri gör →",

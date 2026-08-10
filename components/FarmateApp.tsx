@@ -3,6 +3,12 @@
 import { useEffect, useState } from "react";
 import type { Crop } from "@/lib/types";
 import { DEFAULT_LANG, t, UI, type Lang } from "@/lib/i18n";
+import {
+  AREA_UNITS,
+  detectAreaUnit,
+  unitLabel,
+  type AreaUnit,
+} from "@/lib/units";
 import HomeScreen from "./HomeScreen";
 import GuideScreen from "./GuideScreen";
 import PlanScreen from "./PlanScreen";
@@ -27,6 +33,7 @@ interface Props {
 
 export default function FarmateApp({ crops, initialCropId }: Props) {
   const [lang, setLang] = useState<Lang>(DEFAULT_LANG);
+  const [areaUnit, setAreaUnit] = useState<AreaUnit>("acre");
   const [screen, setScreen] = useState<Screen>("home");
   const [activeCropId, setActiveCropId] = useState(initialCropId);
   const [doneIds, setDoneIds] = useState<string[]>([]);
@@ -47,6 +54,20 @@ export default function FarmateApp({ crops, initialCropId }: Props) {
       }
       const nav = (navigator.language || "").toLowerCase();
       setLang(nav.startsWith("tr") ? "tr" : "en");
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
+  // Area unit: saved preference wins; otherwise detect from locale.
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("farmate:areaUnit");
+      if (saved === "acre" || saved === "hectare" || saved === "donum") {
+        setAreaUnit(saved);
+        return;
+      }
+      setAreaUnit(detectAreaUnit(navigator.language || ""));
     } catch {
       /* ignore */
     }
@@ -73,6 +94,19 @@ export default function FarmateApp({ crops, initialCropId }: Props) {
       const next: Lang = prev === "tr" ? "en" : "tr";
       try {
         window.localStorage.setItem("farmate:lang", next);
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
+  };
+
+  const cycleUnit = () => {
+    setAreaUnit((prev) => {
+      const next =
+        AREA_UNITS[(AREA_UNITS.indexOf(prev) + 1) % AREA_UNITS.length];
+      try {
+        window.localStorage.setItem("farmate:areaUnit", next);
       } catch {
         /* ignore */
       }
@@ -110,6 +144,14 @@ export default function FarmateApp({ crops, initialCropId }: Props) {
             <button
               type="button"
               className="lang-toggle"
+              onClick={cycleUnit}
+              aria-label="Change units"
+            >
+              📐 {unitLabel(areaUnit, lang)}
+            </button>
+            <button
+              type="button"
+              className="lang-toggle"
               onClick={toggleLang}
               aria-label="Change language"
             >
@@ -137,6 +179,7 @@ export default function FarmateApp({ crops, initialCropId }: Props) {
         <PlanScreen
           crop={activeCrop}
           lang={lang}
+          areaUnit={areaUnit}
           onNavigate={(s) => setScreen(s as Screen)}
         />
       )}
