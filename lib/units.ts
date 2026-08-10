@@ -37,7 +37,7 @@ export function perAreaRate(perAcre: number, u: AreaUnit): number {
 
 /** Inverse of perAreaRate — a per-display-unit rate back to per-acre (for saving edits). */
 export function toPerAcre(perDisplay: number, u: AreaUnit): number {
-  return perDisplay * ACRES_PER[u];
+  return perDisplay / ACRES_PER[u];
 }
 
 export function unitLabel(u: AreaUnit, lang: Lang, plural = false): string {
