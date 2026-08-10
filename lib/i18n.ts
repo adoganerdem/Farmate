@@ -71,6 +71,7 @@ interface UIStrings {
     unit: string
   ) => { tag: string; title: string; body: string }[];
   programTimeline: string;
+  programFundWith: string;
 
   budgetTitle: (unit: string) => string;
   budgetIntro: string;
@@ -179,6 +180,7 @@ export const UI: Record<Lang, UIStrings> = {
     ],
     programTimeline:
       "Realistically a 5–10 year climb, not months — but most people never even see this map. You do.",
+    programFundWith: "Fund your first phases with:",
 
     budgetTitle: (unit) => `🧾 Budget per ${unit}`,
     budgetIntro:
@@ -298,6 +300,7 @@ export const UI: Record<Lang, UIStrings> = {
     ],
     programTimeline:
       "Gerçekçi olarak 5–10 yıllık bir tırmanış, birkaç ay değil — ama çoğu insan bu haritayı hiç göremiyor. Sen görüyorsun.",
+    programFundWith: "İlk fazları şunlarla finanse et:",
 
     budgetTitle: (unit) => `🧾 ${unit.charAt(0).toLocaleUpperCase("tr-TR") + unit.slice(1)} başına bütçe`,
     budgetIntro:

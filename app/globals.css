@@ -782,6 +782,33 @@ body {
   font-weight: 700;
   color: var(--grass-deep);
 }
+.program-fund {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--milk-dim);
+}
+.program-fund-label {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #9a8f6f;
+}
+.program-fund-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.fund-chip {
+  background: var(--milk-dim);
+  border: none;
+  border-radius: 100px;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--grass-dark);
+  cursor: pointer;
+}
 
 /* funding bridge card (plan -> grants) */
 .funding-card {

@@ -197,6 +197,17 @@ export default function PlanScreen({ crop, lang, onNavigate }: PlanScreenProps) 
   const profitBeforeRent = plan.yield.mid * price - plan.costPerUnit;
   const profitIfRent = profitBeforeRent - plan.landRentPerUnit;
 
+  // Weave funding into the program: a starter loan + a cost-lowering program,
+  // both pulled from data so any region's incentives flow through unchanged.
+  const incForFund = crop.detail?.incentives ?? [];
+  const fundLoan = incForFund.find((i) => i.kind === "loan");
+  const fundHelp = incForFund.find(
+    (i) => i.kind === "grant" || i.kind === "cost-share"
+  );
+  const fundList = [fundLoan, fundHelp].filter(
+    (x): x is NonNullable<typeof x> => Boolean(x)
+  );
+
   return (
     <div className="screen">
       <div className="section-h">{ui.planTitle}</div>
@@ -350,6 +361,25 @@ export default function PlanScreen({ crop, lang, onNavigate }: PlanScreenProps) 
                 ))}
             </ol>
             <p className="program-timeline">{ui.programTimeline}</p>
+
+            {fundList.length > 0 && (
+              <div className="program-fund">
+                <span className="program-fund-label">{ui.programFundWith}</span>
+                <div className="program-fund-chips">
+                  {fundList.map((it) => (
+                    <button
+                      key={it.id}
+                      type="button"
+                      className="fund-chip"
+                      onClick={() => onNavigate("grants")}
+                    >
+                      {it.emoji} {t(it.name, lang)}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div className="source-note">
               {ui.sourcePrefix}
               {plan.landRentSource.url ? (
