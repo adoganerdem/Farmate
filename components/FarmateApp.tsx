@@ -36,11 +36,17 @@ export default function FarmateApp({ crops, initialCropId }: Props) {
     crops.find((c) => c.id === activeCropId && c.available) ?? crops[0];
   const checklistKey = `farmate:checklist:${activeCrop.id}`;
 
-  // Restore the saved language once, on mount.
+  // Language: a saved preference wins; otherwise auto-detect from the browser
+  // locale (a US visitor opens in English, a Turkish visitor in Turkish).
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem("farmate:lang");
-      if (saved === "en" || saved === "tr") setLang(saved);
+      if (saved === "en" || saved === "tr") {
+        setLang(saved);
+        return;
+      }
+      const nav = (navigator.language || "").toLowerCase();
+      setLang(nav.startsWith("tr") ? "tr" : "en");
     } catch {
       /* ignore */
     }
