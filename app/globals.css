@@ -910,6 +910,18 @@ body {
   cursor: pointer;
 }
 
+/* finding land tips (guide) */
+.land-tips {
+  margin: 12px 0 0;
+  padding-left: 20px;
+}
+.land-tips li {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
 /* land & soil CTA (guide) */
 .soil-cta {
   display: block;

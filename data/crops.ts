@@ -260,6 +260,37 @@ const cornIowa: Crop = {
         url: "https://websoilsurvey.nrcs.usda.gov/",
       },
     },
+    land: {
+      note: {
+        en: "You don't need to buy land to start — most beginners rent or lease first. Here's how to find your first acres with little cash:",
+        tr: "Başlamak için arazi satın alman gerekmez — çoğu acemi önce kiralar. İşte az parayla ilk araziini nasıl bulursun:",
+      },
+      tips: [
+        {
+          en: "Rent or lease before you buy — it needs far less capital.",
+          tr: "Satın almadan önce kirala — çok daha az sermaye ister.",
+        },
+        {
+          en: "Ask local landowners and co-ops directly; a lot of ground changes hands by word of mouth.",
+          tr: "Yerel arazi sahipleriyle ve kooperatiflerle doğrudan konuş; arazilerin çoğu kulaktan kulağa el değiştirir.",
+        },
+        {
+          en: "Check any parcel's soil and drainage first on the NRCS Web Soil Survey before you commit.",
+          tr: "Bağlanmadan önce her parselin toprağını ve drenajını NRCS Web Soil Survey'de kontrol et.",
+        },
+        {
+          en: "Look into your state's beginning-farmer land-link and loan programs.",
+          tr: "Eyaletinin başlangıç çiftçisi arazi-eşleştirme ve kredi programlarına bak.",
+        },
+      ],
+      source: {
+        label: {
+          en: "Opportunity Iowa — Beginning Farmer programs",
+          tr: "Opportunity Iowa — Başlangıç Çiftçisi programları",
+        },
+        url: "https://opportunityiowa.gov/business/small-business-entrepreneurs/beginning-farmers",
+      },
+    },
     plan: {
       currency: "$",
       unit: { en: "acre", tr: "akr" },

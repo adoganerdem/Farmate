@@ -119,6 +119,32 @@ export default function GuideScreen({ crop, lang }: { crop: Crop; lang: Lang }) 
         {ui.sourcePrefix}
         {t(detail.soil.source.label, lang)}.
       </div>
+
+      <div className="section-h" style={{ marginTop: 22 }}>
+        {ui.guideLandTitle}
+      </div>
+      <div className="tip-card" style={{ borderLeftColor: "var(--grass-deep)" }}>
+        🏞️ {t(detail.land.note, lang)}
+      </div>
+      <ul className="land-tips">
+        {detail.land.tips.map((tip, i) => (
+          <li key={i}>{t(tip, lang)}</li>
+        ))}
+      </ul>
+      {detail.land.source.url && (
+        <a
+          className="soil-cta"
+          href={detail.land.source.url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {ui.guideLandCheck}
+        </a>
+      )}
+      <div className="source-note">
+        {ui.sourcePrefix}
+        {t(detail.land.source.label, lang)}.
+      </div>
     </div>
   );
 }

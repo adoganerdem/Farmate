@@ -40,6 +40,8 @@ interface UIStrings {
   calendarOffSeason: string;
   guideSoilTitle: string;
   guideSoilCheck: string;
+  guideLandTitle: string;
+  guideLandCheck: string;
   sourcePrefix: string;
 
   planTitle: string;
@@ -131,6 +133,8 @@ export const UI: Record<Lang, UIStrings> = {
     calendarOffSeason: "Off-season right now — a good time to plan and get funding ready.",
     guideSoilTitle: "🌍 Land & soil",
     guideSoilCheck: "Check your land on Web Soil Survey →",
+    guideLandTitle: "🏞️ Finding land",
+    guideLandCheck: "Beginning-farmer programs →",
     sourcePrefix: "Based on ",
 
     planTitle: "💰 My Plan",
@@ -262,6 +266,8 @@ export const UI: Record<Lang, UIStrings> = {
     calendarOffSeason: "Şu an sezon dışı — planlama ve finansman hazırlığı için iyi bir zaman.",
     guideSoilTitle: "🌍 Arazi ve toprak",
     guideSoilCheck: "Arazini Web Soil Survey'de kontrol et →",
+    guideLandTitle: "🏞️ Arazi bulmak",
+    guideLandCheck: "Başlangıç çiftçisi programları →",
     sourcePrefix: "Kaynak: ",
 
     planTitle: "💰 Planım",

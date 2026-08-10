@@ -158,6 +158,12 @@ export interface CropDetail {
     note: Localized;
     source: Source;
   };
+  /** How to find/lease first land with little capital (interim to Phase-3 finder). */
+  land: {
+    note: Localized;
+    tips: Localized[];
+    source: Source;
+  };
   plan: PlanModel;
   checklist: ChecklistStep[];
   growthStages: GrowthStage[];
