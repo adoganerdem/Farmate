@@ -392,6 +392,32 @@ body {
 }
 
 /* plan screen */
+.plan-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+  background: var(--milk-dim);
+  padding: 4px;
+  border-radius: 14px;
+}
+.plan-tab {
+  flex: 1;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #9a8f6f;
+  padding: 9px 4px;
+  border-radius: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.plan-tab.active {
+  background: #fff;
+  color: var(--grass-dark);
+  box-shadow: 0 2px 0 var(--milk-dim);
+}
 .plan-card {
   background: #fff;
   border-radius: 20px;

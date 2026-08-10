@@ -52,6 +52,10 @@ interface UIStrings {
   sourcePrefix: string;
 
   planTitle: string;
+  planTabSetup: string;
+  planTabProgram: string;
+  planTabBudget: string;
+  planNeedCalc: string;
   planIntro: string;
   planIncomeLabel: string;
   planPerMonth: string;
@@ -160,6 +164,11 @@ export const UI: Record<Lang, UIStrings> = {
     sourcePrefix: "Based on ",
 
     planTitle: "💰 My Plan",
+    planTabSetup: "🎯 Setup",
+    planTabProgram: "📊 Program",
+    planTabBudget: "🧾 Budget",
+    planNeedCalc:
+      "Set your goal and capital in Setup, then Calculate to see your program.",
     planIntro:
       "🎯 Tell us your goal, we'll estimate how much land you'd need. These are *ballpark ranges*, not a promise — real results depend on your soil, weather, and management.",
     planIncomeLabel: "Target monthly income",
@@ -313,6 +322,11 @@ export const UI: Record<Lang, UIStrings> = {
     sourcePrefix: "Kaynak: ",
 
     planTitle: "💰 Planım",
+    planTabSetup: "🎯 Kurulum",
+    planTabProgram: "📊 Program",
+    planTabBudget: "🧾 Bütçe",
+    planNeedCalc:
+      "Kurulum'da hedef ve sermayeni gir, sonra Hesapla'ya bas — programın burada çıkacak.",
     planIntro:
       "🎯 Hedefini söyle, ne kadar araziye ihtiyacın olacağını tahmin edelim. Bunlar *kabaca aralıklardır*, bir söz değil — gerçek sonuç toprağına, havaya ve yönetimine bağlıdır.",
     planIncomeLabel: "Hedef aylık gelir",

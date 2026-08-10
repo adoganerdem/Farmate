@@ -78,6 +78,7 @@ export default function PlanScreen({
     defaultBudget(plan)
   );
   const [actuals, setActuals] = useState<Record<string, number>>({});
+  const [tab, setTab] = useState<"setup" | "program" | "budget">("setup");
 
   // Restore saved plan + budget on mount / crop change.
   useEffect(() => {
@@ -137,6 +138,7 @@ export default function PlanScreen({
   const onCalculate = () => {
     const next = compute(plan, goal, price);
     setResult(next);
+    setTab("program");
     try {
       window.localStorage.setItem(planKey, JSON.stringify({ goal, price, capital }));
     } catch {
@@ -229,11 +231,38 @@ export default function PlanScreen({
   return (
     <div className="screen">
       <div className="section-h">{ui.planTitle}</div>
-      <div className="tip-card" style={{ borderLeftColor: "var(--grass)" }}>
-        {emphasize(ui.planIntro)}
+
+      <div className="plan-tabs">
+        <button
+          type="button"
+          className={"plan-tab" + (tab === "setup" ? " active" : "")}
+          onClick={() => setTab("setup")}
+        >
+          {ui.planTabSetup}
+        </button>
+        <button
+          type="button"
+          className={"plan-tab" + (tab === "program" ? " active" : "")}
+          onClick={() => setTab("program")}
+        >
+          {ui.planTabProgram}
+        </button>
+        <button
+          type="button"
+          className={"plan-tab" + (tab === "budget" ? " active" : "")}
+          onClick={() => setTab("budget")}
+        >
+          {ui.planTabBudget}
+        </button>
       </div>
 
-      <div className="plan-card">
+      {tab === "setup" && (
+        <>
+          <div className="tip-card" style={{ borderLeftColor: "var(--grass)" }}>
+            {emphasize(ui.planIntro)}
+          </div>
+
+          <div className="plan-card">
         <label className="plan-label">{ui.planIncomeLabel}</label>
         <div className="plan-input-row">
           <span className="plan-prefix">{plan.currency}</span>
@@ -289,9 +318,15 @@ export default function PlanScreen({
         <button className="calc-btn" onClick={onCalculate}>
           {ui.planCalc}
         </button>
-      </div>
+          </div>
+        </>
+      )}
 
-      {result && (
+      {tab === "program" && !result && (
+        <div className="tip-card">{ui.planNeedCalc}</div>
+      )}
+
+      {tab === "program" && result && (
         <div>
           <div className="section-h" style={{ marginTop: 22 }}>
             {ui.planResultTitle}
@@ -331,7 +366,7 @@ export default function PlanScreen({
         </div>
       )}
 
-      {result && (
+      {tab === "program" && result && (
         <>
           <div className="section-h" style={{ marginTop: 22 }}>
             {ui.programTitle}
@@ -423,11 +458,13 @@ export default function PlanScreen({
         </>
       )}
 
-      <div className="section-h" style={{ marginTop: 22 }}>
-        {ui.budgetTitle(areaLabel)}
-      </div>
-      <div className="plan-card">
-        <div className="plan-hint" style={{ marginTop: 0, marginBottom: 6 }}>
+      {tab === "budget" && (
+        <>
+          <div className="section-h" style={{ marginTop: 22 }}>
+            {ui.budgetTitle(areaLabel)}
+          </div>
+          <div className="plan-card">
+            <div className="plan-hint" style={{ marginTop: 0, marginBottom: 6 }}>
           {ui.budgetIntro}
         </div>
 
@@ -522,8 +559,10 @@ export default function PlanScreen({
         )}{" "}
         {t(plan.disclaimer, lang)}
       </div>
+        </>
+      )}
 
-      {capLoan?.capAmount && (
+      {tab === "program" && result && capLoan?.capAmount && (
         <>
           <div className="section-h" style={{ marginTop: 22 }}>
             {ui.fundingTitle}
