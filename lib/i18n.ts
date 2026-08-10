@@ -115,6 +115,13 @@ interface UIStrings {
   obIntro: string;
   obSteps: { icon: string; text: string }[];
   obCta: string;
+  obLegal: string;
+
+  legalLink: string;
+  legalTitle: string;
+  legalPoints: string[];
+  legalNote: string;
+  legalClose: string;
 }
 
 export const UI: Record<Lang, UIStrings> = {
@@ -257,6 +264,18 @@ export const UI: Record<Lang, UIStrings> = {
       { icon: "🌾", text: "My Farm — your first-steps checklist" },
     ],
     obCta: "Let's grow 🌱",
+    obLegal: "An educational tool — not financial or professional advice.",
+    legalLink: "⚖️ Legal & disclaimer",
+    legalTitle: "Legal & Disclaimer",
+    legalPoints: [
+      "Farmate is an educational tool — not financial, investment, legal, tax, or agronomic advice.",
+      "All figures are estimates and ranges, never promises. Real results depend on many factors and are not guaranteed.",
+      "Verify current information with official sources and licensed professionals before making any decision.",
+      "For any pesticide, chemical, or safety step, follow the product label and local regulations — do not rely on the app.",
+      "The app is provided “as is”, without warranties. To the fullest extent permitted by law, we are not liable for any losses from its use.",
+    ],
+    legalNote: "This is general information, not legal advice.",
+    legalClose: "Got it",
   },
 
   tr: {
@@ -398,5 +417,17 @@ export const UI: Record<Lang, UIStrings> = {
       { icon: "🌾", text: "Çiftliğim — ilk adımlar kontrol listen" },
     ],
     obCta: "Hadi başlayalım 🌱",
+    obLegal: "Bir eğitim aracıdır — finansal ya da profesyonel tavsiye değildir.",
+    legalLink: "⚖️ Yasal & sorumluluk reddi",
+    legalTitle: "Yasal & Sorumluluk Reddi",
+    legalPoints: [
+      "Farmate bir eğitim aracıdır — finansal, yatırım, hukuki, vergi ya da tarımsal tavsiye değildir.",
+      "Tüm rakamlar tahmin ve aralıktır, asla vaat değildir. Gerçek sonuçlar birçok etkene bağlıdır ve garanti edilmez.",
+      "Herhangi bir karar vermeden önce güncel bilgiyi resmî kaynaklardan ve lisanslı uzmanlardan doğrula.",
+      "İlaç, kimyasal veya güvenlik adımlarında ürün etiketine ve yerel mevzuata uy — uygulamaya güvenme.",
+      "Uygulama “olduğu gibi” sunulur, garanti verilmez. Yasaların izin verdiği azami ölçüde, kullanımından doğan zararlardan sorumlu değiliz.",
+    ],
+    legalNote: "Bu genel bilgidir, hukuki tavsiye değildir.",
+    legalClose: "Anladım",
   },
 };

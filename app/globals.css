@@ -506,6 +506,43 @@ body {
   margin-top: 2px;
 }
 
+/* legal disclaimer */
+.legal-link {
+  display: block;
+  margin: 22px auto 4px;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  color: #a89e82;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.legal-points {
+  margin: 12px 0 0;
+  padding-left: 18px;
+}
+.legal-points li {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink);
+  margin-bottom: 9px;
+}
+.legal-note {
+  margin: 12px 0 0;
+  font-size: 11px;
+  font-style: italic;
+  color: #a89e82;
+}
+.ob-legal {
+  margin: 12px 0 0;
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: #a89e82;
+  text-align: center;
+}
+
 /* onboarding overlay */
 .ob-overlay {
   position: absolute;

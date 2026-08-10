@@ -23,6 +23,7 @@ export default function Onboarding({ lang, onDismiss }: Props) {
         <button className="ob-cta" onClick={onDismiss}>
           {ui.obCta}
         </button>
+        <p className="ob-legal">{ui.obLegal}</p>
       </div>
     </div>
   );

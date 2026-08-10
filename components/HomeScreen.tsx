@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { Crop } from "@/lib/types";
 import { t, UI, type Lang } from "@/lib/i18n";
 import { areaCount, unitLabel, type AreaUnit } from "@/lib/units";
+import LegalModal from "./LegalModal";
 
 interface Props {
   crops: Crop[];
@@ -34,6 +35,7 @@ export default function HomeScreen({
 
   const [project, setProject] = useState<SavedPlan | null>(null);
   const [doneCount, setDoneCount] = useState(0);
+  const [showLegal, setShowLegal] = useState(false);
 
   // Read the saved project for the active crop (client-only, avoids hydration mismatch).
   useEffect(() => {
@@ -146,6 +148,18 @@ export default function HomeScreen({
           <span className="emoji">🚜</span>
           <p>{ui.homeBanner(t(active.name, lang), active.region.name)}</p>
         </div>
+      )}
+
+      <button
+        type="button"
+        className="legal-link"
+        onClick={() => setShowLegal(true)}
+      >
+        {ui.legalLink}
+      </button>
+
+      {showLegal && (
+        <LegalModal lang={lang} onClose={() => setShowLegal(false)} />
       )}
     </div>
   );
