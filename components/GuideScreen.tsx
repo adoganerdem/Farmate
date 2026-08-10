@@ -8,6 +8,12 @@ export default function GuideScreen({ crop, lang }: { crop: Crop; lang: Lang }) 
   const ui = UI[lang];
   const { guide } = detail;
 
+  const now = new Date();
+  const month = now.getMonth() + 1;
+  const currentStageId = detail.calendar.stages.find((s) =>
+    s.months.includes(month)
+  )?.id;
+
   return (
     <div className="screen">
       <div className="section-h">
@@ -38,23 +44,35 @@ export default function GuideScreen({ crop, lang }: { crop: Crop; lang: Lang }) 
       </div>
 
       <div className="section-h" style={{ marginTop: 22 }}>
-        {ui.guideCalendarTitle}
+        {ui.guideCalendarYear(now.getFullYear())}
       </div>
+      {!currentStageId && (
+        <div className="tip-card" style={{ borderLeftColor: "var(--grass)", marginBottom: 12 }}>
+          🗓️ {ui.calendarOffSeason}
+        </div>
+      )}
       <ol className="timeline">
-        {detail.calendar.stages.map((stage) => (
-          <li className={`tl-item ${stage.kind}`} key={stage.id}>
-            <span className="tl-dot">{stage.emoji}</span>
-            <div className="tl-body">
-              <div className="tl-title">{t(stage.title, lang)}</div>
-              <span className="tl-window">{t(stage.window, lang)}</span>
-              <ul className="tl-tasks">
-                {stage.tasks.map((task, i) => (
-                  <li key={i}>{t(task, lang)}</li>
-                ))}
-              </ul>
-            </div>
-          </li>
-        ))}
+        {detail.calendar.stages.map((stage) => {
+          const isCurrent = stage.id === currentStageId;
+          return (
+            <li
+              className={`tl-item ${stage.kind}${isCurrent ? " current" : ""}`}
+              key={stage.id}
+            >
+              <span className="tl-dot">{stage.emoji}</span>
+              <div className="tl-body">
+                {isCurrent && <span className="tl-here">{ui.youAreHere}</span>}
+                <div className="tl-title">{t(stage.title, lang)}</div>
+                <span className="tl-window">{t(stage.window, lang)}</span>
+                <ul className="tl-tasks">
+                  {stage.tasks.map((task, i) => (
+                    <li key={i}>{t(task, lang)}</li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          );
+        })}
       </ol>
       <div className="source-note">
         {ui.sourcePrefix}

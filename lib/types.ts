@@ -119,6 +119,8 @@ export interface SeasonStage {
   title: Localized;
   /** When this phase happens, e.g. { en: "Mid Apr – Mid May", tr: "..." }. */
   window: Localized;
+  /** Calendar months (1-12) this stage spans — drives the "you are here" marker. */
+  months: number[];
   /** A few concrete beginner tasks for the phase. */
   tasks: Localized[];
 }

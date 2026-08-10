@@ -35,6 +35,9 @@ interface UIStrings {
 
   guideSuffix: string;
   guideCalendarTitle: string;
+  guideCalendarYear: (year: number) => string;
+  youAreHere: string;
+  calendarOffSeason: string;
   guideSoilTitle: string;
   guideSoilCheck: string;
   sourcePrefix: string;
@@ -117,6 +120,9 @@ export const UI: Record<Lang, UIStrings> = {
 
     guideSuffix: "— the basics",
     guideCalendarTitle: "🗓️ Season calendar",
+    guideCalendarYear: (year) => `🗓️ Season program — ${year}`,
+    youAreHere: "👉 You're here now",
+    calendarOffSeason: "Off-season right now — a good time to plan and get funding ready.",
     guideSoilTitle: "🌍 Land & soil",
     guideSoilCheck: "Check your land on Web Soil Survey →",
     sourcePrefix: "Based on ",
@@ -233,6 +239,9 @@ export const UI: Record<Lang, UIStrings> = {
 
     guideSuffix: "— temeller",
     guideCalendarTitle: "🗓️ Sezon takvimi",
+    guideCalendarYear: (year) => `🗓️ Sezon programı — ${year}`,
+    youAreHere: "👉 Şu an buradasın",
+    calendarOffSeason: "Şu an sezon dışı — planlama ve finansman hazırlığı için iyi bir zaman.",
     guideSoilTitle: "🌍 Arazi ve toprak",
     guideSoilCheck: "Arazini Web Soil Survey'de kontrol et →",
     sourcePrefix: "Kaynak: ",

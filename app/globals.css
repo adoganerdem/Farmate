@@ -894,6 +894,23 @@ body {
   padding: 12px 14px;
   box-shadow: 0 2px 0 var(--milk-dim);
 }
+.tl-item.current .tl-body {
+  background: #eef6e6;
+  box-shadow: 0 0 0 2px var(--grass);
+}
+.tl-item.current .tl-dot {
+  box-shadow: 0 0 0 4px rgba(111, 174, 74, 0.25);
+}
+.tl-here {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 900;
+  color: #fff;
+  background: var(--grass);
+  border-radius: 100px;
+  padding: 2px 9px;
+  margin-bottom: 5px;
+}
 .tl-title {
   font-weight: 800;
   font-size: 13.5px;

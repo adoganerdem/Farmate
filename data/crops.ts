@@ -144,6 +144,7 @@ const cornIowa: Crop = {
           kind: "prep",
           title: { en: "Prepare & test the soil", tr: "Toprağı hazırla ve test et" },
           window: { en: "March – early April", tr: "Mart – Nisan başı" },
+          months: [3],
           tasks: [
             { en: "Take soil samples and send for a test", tr: "Toprak örneği al ve teste gönder" },
             { en: "Plan lime & fertilizer from the results", tr: "Sonuca göre kireç ve gübreyi planla" },
@@ -156,6 +157,7 @@ const cornIowa: Crop = {
           kind: "plant",
           title: { en: "Planting", tr: "Ekim" },
           window: { en: "Mid April – mid May", tr: "Nisan ortası – Mayıs ortası" },
+          months: [4],
           tasks: [
             { en: "Wait until soil is steadily above 50°F", tr: "Toprak istikrarlı biçimde 10°C üstüne çıksın" },
             { en: "Plant at the right depth and spacing", tr: "Doğru derinlik ve sıklıkta ek" },
@@ -168,6 +170,7 @@ const cornIowa: Crop = {
           kind: "grow",
           title: { en: "Emergence & early growth", tr: "Çıkış ve erken büyüme" },
           window: { en: "May – June", tr: "Mayıs – Haziran" },
+          months: [5, 6],
           tasks: [
             { en: "Scout weekly for weeds and pests", tr: "Haftalık yabancı ot ve zararlı taraması yap" },
             { en: "Control weeds early", tr: "Yabancı otları erken kontrol et" },
@@ -180,6 +183,7 @@ const cornIowa: Crop = {
           kind: "protect",
           title: { en: "Pollination (tassel & silk)", tr: "Döllenme (püskül ve ipek)" },
           window: { en: "July", tr: "Temmuz" },
+          months: [7],
           tasks: [
             { en: "This is the most water-sensitive stage", tr: "Suya en duyarlı dönem burasıdır" },
             { en: "Watch for heat and drought stress", tr: "Sıcak ve kuraklık stresine dikkat et" },
@@ -192,6 +196,7 @@ const cornIowa: Crop = {
           kind: "grow",
           title: { en: "Grain fill & maturity", tr: "Dane dolumu ve olgunlaşma" },
           window: { en: "August – September", tr: "Ağustos – Eylül" },
+          months: [8, 9],
           tasks: [
             { en: "Keep scouting for late-season disease", tr: "Geç sezon hastalıkları için taramayı sürdür" },
             { en: "Track grain moisture as it dries down", tr: "Kuruma sürecinde dane nemini takip et" },
@@ -204,6 +209,7 @@ const cornIowa: Crop = {
           kind: "harvest",
           title: { en: "Harvest", tr: "Hasat" },
           window: { en: "Late September – October", tr: "Eylül sonu – Ekim" },
+          months: [10],
           tasks: [
             { en: "Harvest around 20–25% grain moisture", tr: "Yaklaşık %20–25 dane neminde hasat et" },
             { en: "Dry grain to ~15% for safe storage", tr: "Güvenli depolama için ~%15'e kadar kurut" },
