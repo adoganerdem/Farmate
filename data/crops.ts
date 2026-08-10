@@ -261,6 +261,15 @@ const cornIowa: Crop = {
       // ISU Extension "Estimated Costs of Crop Production in Iowa – 2026",
       // corn following soybeans, statewide average (excludes land).
       costPerUnit: 679,
+      // ISU 2025 Cash Rental Rates Survey — Iowa average (medium-quality) $271/acre.
+      landRentPerUnit: 271,
+      landRentSource: {
+        label: {
+          en: "Iowa State University Extension — Cash Rental Rates for Iowa Survey (2025)",
+          tr: "Iowa State University Extension — Iowa Nakit Kira Oranları Anketi (2025)",
+        },
+        url: "https://www.extension.iastate.edu/agdm/wholefarm/html/c2-10.html",
+      },
       // Editable starting estimates — NOT official per-category figures. The
       // farmer replaces these with real quotes. Non-rent lines sum to ~$679 so
       // the default total matches the ISU reference; land rent starts at 0.

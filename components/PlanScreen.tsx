@@ -59,6 +59,7 @@ export default function PlanScreen({ crop, lang, onNavigate }: PlanScreenProps) 
 
   const [goal, setGoal] = useState(4000);
   const [price, setPrice] = useState(plan?.price.default ?? 0);
+  const [capital, setCapital] = useState(50000);
   const [result, setResult] = useState<Result | null>(null);
   const [amounts, setAmounts] = useState<Record<string, number>>(() =>
     defaultBudget(plan)
@@ -71,9 +72,14 @@ export default function PlanScreen({ crop, lang, onNavigate }: PlanScreenProps) 
     try {
       const saved = window.localStorage.getItem(planKey);
       if (saved) {
-        const data = JSON.parse(saved) as { goal: number; price: number };
+        const data = JSON.parse(saved) as {
+          goal: number;
+          price: number;
+          capital?: number;
+        };
         setGoal(data.goal);
         setPrice(data.price);
+        if (typeof data.capital === "number") setCapital(data.capital);
         setResult(compute(plan, data.goal, data.price));
       }
     } catch {
@@ -114,7 +120,7 @@ export default function PlanScreen({ crop, lang, onNavigate }: PlanScreenProps) 
     const next = compute(plan, goal, price);
     setResult(next);
     try {
-      window.localStorage.setItem(planKey, JSON.stringify({ goal, price }));
+      window.localStorage.setItem(planKey, JSON.stringify({ goal, price, capital }));
     } catch {
       /* storage unavailable, plan just won't persist */
     }
@@ -179,6 +185,18 @@ export default function PlanScreen({ crop, lang, onNavigate }: PlanScreenProps) 
       ? Math.floor(capLoan.capAmount / totalCost)
       : 0;
 
+  // Capital-aware "realistic start" engine — region/crop-agnostic; every figure
+  // comes from plan data, so an Italy data block runs this unchanged.
+  const microCap = capLoan?.capAmount ?? 0;
+  const fundOwn =
+    plan.costPerUnit > 0 ? Math.floor(capital / plan.costPerUnit) : 0;
+  const fundWithLoan =
+    plan.costPerUnit > 0
+      ? Math.floor((capital + microCap) / plan.costPerUnit)
+      : 0;
+  const profitBeforeRent = plan.yield.mid * price - plan.costPerUnit;
+  const profitIfRent = profitBeforeRent - plan.landRentPerUnit;
+
   return (
     <div className="screen">
       <div className="section-h">{ui.planTitle}</div>
@@ -224,6 +242,21 @@ export default function PlanScreen({ crop, lang, onNavigate }: PlanScreenProps) 
           )}
         </div>
 
+        <label className="plan-label" style={{ marginTop: 16 }}>
+          {ui.capitalLabel}
+        </label>
+        <div className="plan-input-row">
+          <span className="plan-prefix">{plan.currency}</span>
+          <input
+            type="number"
+            className="plan-input"
+            value={capital}
+            min={0}
+            step={1000}
+            onChange={(e) => setCapital(parseFloat(e.target.value) || 0)}
+          />
+        </div>
+
         <button className="calc-btn" onClick={onCalculate}>
           {ui.planCalc}
         </button>
@@ -267,6 +300,73 @@ export default function PlanScreen({ crop, lang, onNavigate }: PlanScreenProps) 
             . {t(plan.disclaimer, lang)}
           </div>
         </div>
+      )}
+
+      {result && (
+        <>
+          <div className="section-h" style={{ marginTop: 22 }}>
+            {ui.programTitle}
+          </div>
+          <div className="program-card">
+            <p className="program-line">
+              {ui.programFundable(
+                fundOwn.toLocaleString(locale),
+                fundWithLoan.toLocaleString(locale),
+                capLoan ? t(capLoan.name, lang) : "",
+                unitLabel
+              )}
+            </p>
+            <p className={"program-warn " + (profitIfRent < 0 ? "bad" : "ok")}>
+              {profitIfRent < 0
+                ? ui.programRentWarn(
+                    plan.currency,
+                    plan.landRentPerUnit.toLocaleString(locale),
+                    Math.round(-profitIfRent).toLocaleString(locale),
+                    unitLabel
+                  )
+                : ui.programRentOk(
+                    plan.currency,
+                    Math.round(profitIfRent).toLocaleString(locale),
+                    unitLabel
+                  )}
+            </p>
+
+            <div className="program-ladder-title">{ui.programLadderTitle}</div>
+            <ol className="ladder">
+              {ui
+                .programPhases(
+                  fundOwn.toLocaleString(locale),
+                  result.mid != null ? result.mid.toLocaleString(locale) : "—",
+                  unitLabel
+                )
+                .map((ph, i) => (
+                  <li className={"ladder-item p" + i} key={i}>
+                    <span className="ladder-tag">{ph.tag}</span>
+                    <div className="ladder-body">
+                      <div className="ladder-title">{ph.title}</div>
+                      <p className="ladder-text">{ph.body}</p>
+                    </div>
+                  </li>
+                ))}
+            </ol>
+            <p className="program-timeline">{ui.programTimeline}</p>
+            <div className="source-note">
+              {ui.sourcePrefix}
+              {plan.landRentSource.url ? (
+                <a
+                  href={plan.landRentSource.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t(plan.landRentSource.label, lang)}
+                </a>
+              ) : (
+                t(plan.landRentSource.label, lang)
+              )}
+              . {t(plan.disclaimer, lang)}
+            </div>
+          </div>
+        </>
       )}
 
       <div className="section-h" style={{ marginTop: 22 }}>

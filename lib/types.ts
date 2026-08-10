@@ -66,6 +66,10 @@ export interface PlanModel {
   yieldUnit: string; // e.g. "bu" (bushel)
   /** Official reference: total estimated production cost per land unit (excl. land). */
   costPerUnit: number;
+  /** Typical cash rent per land unit — used to reconcile the "renting" reality. */
+  landRentPerUnit: number;
+  /** Source for landRentPerUnit. */
+  landRentSource: Source;
   /** Editable starting-estimate budget lines summing ~costPerUnit. */
   budgetLines: BudgetLine[];
   /** Yield per land unit — tough / typical / good season. */

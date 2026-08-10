@@ -56,6 +56,19 @@ interface UIStrings {
   planNotViable: string;
   planUnits: (n: string, unit: string) => string;
 
+  capitalLabel: string;
+  programTitle: string;
+  programFundable: (own: string, withLoan: string, loan: string, unit: string) => string;
+  programRentWarn: (currency: string, rent: string, loss: string, unit: string) => string;
+  programRentOk: (currency: string, margin: string, unit: string) => string;
+  programLadderTitle: string;
+  programPhases: (
+    start: string,
+    target: string,
+    unit: string
+  ) => { tag: string; title: string; body: string }[];
+  programTimeline: string;
+
   budgetTitle: (unit: string) => string;
   budgetIntro: string;
   budgetEstHead: string;
@@ -126,6 +139,40 @@ export const UI: Record<Lang, UIStrings> = {
     planGoodNote: "Higher yield, higher price",
     planNotViable: "Not viable at this price",
     planUnits: (n, unit) => `${n} ${unit}s`,
+
+    capitalLabel: "Capital I have to start",
+    programTitle: "🚜 Your realistic start",
+    programFundable: (own, withLoan, loan, unit) =>
+      `With this you can fund operating costs for about ${own} ${unit}s on land you own or borrow — around ${withLoan} ${unit}s if you add a ${loan}.`,
+    programRentWarn: (currency, rent, loss, unit) =>
+      `⚠️ Careful: cash rent runs about ${currency}${rent}/${unit}. At today's thin margins, cash-renting can LOSE around ${currency}${loss}/${unit} — so your first ${unit}s should be family/owned or on favorable terms, not full-price rent.`,
+    programRentOk: (currency, margin, unit) =>
+      `Even cash-renting leaves about ${currency}${margin}/${unit} at these numbers — but keep a cushion.`,
+    programLadderTitle: "Your path to the goal",
+    programPhases: (start, target, unit) => [
+      {
+        tag: "Phase 0",
+        title: "Foundation (now)",
+        body: "Learn the basics, get a soil test, secure a small piece of land you can actually fund, apply for a starter loan, and write your budget. Goal: get one crop in the ground.",
+      },
+      {
+        tag: "Phase 1",
+        title: "First harvest (year 1)",
+        body: `Grow your first ~${start} ${unit}s. Fill in the Actual column as you spend to learn your real costs and yields. Goal: prove you can do it — break even or a small profit.`,
+      },
+      {
+        tag: "Phase 2",
+        title: "Build (years 2–4)",
+        body: "Reinvest your profit, build a credit history, and move from a starter loan to bigger ownership loans. Expand step by step.",
+      },
+      {
+        tag: "Phase 3",
+        title: "Scale to the goal (year 5+)",
+        body: `Reach roughly ${target} ${unit}s — the scale your income goal needs. Owning land or diversifying can help you hit it with less.`,
+      },
+    ],
+    programTimeline:
+      "Realistically a 5–10 year climb, not months — but most people never even see this map. You do.",
 
     budgetTitle: (unit) => `🧾 Budget per ${unit}`,
     budgetIntro:
@@ -208,6 +255,40 @@ export const UI: Record<Lang, UIStrings> = {
     planGoodNote: "Yüksek verim, yüksek fiyat",
     planNotViable: "Bu fiyatta mümkün değil",
     planUnits: (n, unit) => `${n} ${unit}`,
+
+    capitalLabel: "Başlangıç için elimdeki sermaye",
+    programTitle: "🚜 Gerçekçi başlangıç",
+    programFundable: (own, withLoan, loan, unit) =>
+      `Bununla, kendi ya da ödünç toprakta yaklaşık ${own} ${unit}ın işletme masrafını karşılayabilirsin — bir ${loan} eklersen ~${withLoan} ${unit}a çıkar.`,
+    programRentWarn: (currency, rent, loss, unit) =>
+      `⚠️ Dikkat: nakit kira ~${currency}${rent}/${unit} civarı. Bugünkü ince marjlarda tam kira ödeyip ekmek ${unit} başına ~${currency}${loss} ZARAR ettirebilir — yani ilk ${unit}ların aile/kendi arazin ya da uygun koşullu olsun, tam fiyat kira değil.`,
+    programRentOk: (currency, margin, unit) =>
+      `Bu rakamlarda tam kira ödesen bile ${unit} başına ~${currency}${margin} kalıyor — yine de yastığını koru.`,
+    programLadderTitle: "Hedefe giden yol",
+    programPhases: (start, target, unit) => [
+      {
+        tag: "Faz 0",
+        title: "Temel (şimdi)",
+        body: "Temelleri öğren, toprak testi yaptır, gerçekten fonlayabileceğin küçük bir arazi ayarla, başlangıç kredisine başvur ve bütçeni yaz. Hedef: tek bir mahsulü toprağa sokmak.",
+      },
+      {
+        tag: "Faz 1",
+        title: "İlk hasat (1. yıl)",
+        body: `İlk ~${start} ${unit}ını ek. Harcadıkça 'Gerçek' sütununu doldurup gerçek maliyet ve verimini öğren. Hedef: yapabildiğini kanıtlamak — başabaş ya da küçük kâr.`,
+      },
+      {
+        tag: "Faz 2",
+        title: "İnşa (2–4. yıl)",
+        body: "Kârı geri yatır, kredi geçmişi oluştur ve başlangıç kredisinden daha büyük arazi kredilerine geç. Adım adım büyü.",
+      },
+      {
+        tag: "Faz 3",
+        title: "Hedefe ölçekle (5. yıl+)",
+        body: `Yaklaşık ${target} ${unit}a ulaş — gelir hedefinin gerektirdiği ölçek. Kendi araziine sahip olmak ya da çeşitlendirmek, buna daha azıyla ulaşmanı sağlar.`,
+      },
+    ],
+    programTimeline:
+      "Gerçekçi olarak 5–10 yıllık bir tırmanış, birkaç ay değil — ama çoğu insan bu haritayı hiç göremiyor. Sen görüyorsun.",
 
     budgetTitle: (unit) => `🧾 ${unit.charAt(0).toLocaleUpperCase("tr-TR") + unit.slice(1)} başına bütçe`,
     budgetIntro:
