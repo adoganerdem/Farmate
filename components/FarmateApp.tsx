@@ -194,6 +194,8 @@ export default function FarmateApp({ crops, initialCropId }: Props) {
           activeCropId={activeCrop.id}
           onPick={pickCrop}
           lang={lang}
+          areaUnit={areaUnit}
+          onNavigate={(s) => setScreen(s as Screen)}
         />
       )}
       {screen === "guide" && <GuideScreen crop={activeCrop} lang={lang} />}

@@ -595,6 +595,49 @@ body {
   text-shadow: 0 1px 1px rgba(58, 48, 32, 0.25);
 }
 
+/* project hero (home) */
+.hero {
+  background: linear-gradient(135deg, var(--grass) 0%, var(--grass-deep) 100%);
+  border-radius: 22px;
+  padding: 20px;
+  margin-bottom: 16px;
+  color: #fff;
+  box-shadow: 0 5px 0 var(--grass-dark);
+}
+.hero-title {
+  font-size: 19px;
+  font-weight: 900;
+}
+.hero-line {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.96;
+}
+.hero-progress {
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.2);
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 100px;
+}
+.hero-cta {
+  margin-top: 14px;
+  width: 100%;
+  background: var(--wheat);
+  border: none;
+  border-radius: 14px;
+  padding: 13px;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 900;
+  color: var(--ink);
+  box-shadow: 0 3px 0 var(--wheat-deep);
+  cursor: pointer;
+}
+
 /* date-aware alert card (home) */
 .alert-card {
   display: flex;

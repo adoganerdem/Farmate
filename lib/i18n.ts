@@ -32,6 +32,13 @@ interface UIStrings {
   homeBanner: (crop: string, region: string) => string;
   alertBadge: string;
   alertSourceCta: string;
+  heroStartTitle: string;
+  heroStartBody: string;
+  heroStartCta: string;
+  heroActiveTitle: string;
+  heroActiveGoal: (goal: string, start: string, unit: string) => string;
+  heroActiveProgress: (done: number, total: number) => string;
+  heroActiveCta: string;
 
   guideSuffix: string;
   guideCalendarTitle: string;
@@ -125,6 +132,14 @@ export const UI: Record<Lang, UIStrings> = {
       `You picked ${crop} in ${region} — one of the best ${crop.toLowerCase()}-growing spots in the world. Tap the Guide tab to learn the basics.`,
     alertBadge: "Heads up",
     alertSourceCta: "Official live updates →",
+    heroStartTitle: "🌱 Start your farm project",
+    heroStartBody: "Turn an income goal into a realistic, funded, step-by-step plan.",
+    heroStartCta: "Build my plan →",
+    heroActiveTitle: "🌱 Your farm project",
+    heroActiveGoal: (goal, start, unit) =>
+      `Goal ${goal}/mo · starting scale ~${start} ${unit}`,
+    heroActiveProgress: (done, total) => `First steps: ${done}/${total} done`,
+    heroActiveCta: "Continue your project →",
 
     guideSuffix: "— the basics",
     guideCalendarTitle: "🗓️ Season calendar",
@@ -258,6 +273,14 @@ export const UI: Record<Lang, UIStrings> = {
       `${region}'da ${crop.toLowerCase()} seçtin — dünyanın en iyi ${crop.toLowerCase()} yetiştirme bölgelerinden biri. Temelleri öğrenmek için Rehber sekmesine dokun.`,
     alertBadge: "Dikkat",
     alertSourceCta: "Resmî canlı bilgi →",
+    heroStartTitle: "🌱 Çiftlik projene başla",
+    heroStartBody: "Gelir hedefini gerçekçi, finanse edilmiş, adım adım bir plana çevirelim.",
+    heroStartCta: "Planımı oluştur →",
+    heroActiveTitle: "🌱 Çiftlik projen",
+    heroActiveGoal: (goal, start, unit) =>
+      `Hedef ${goal}/ay · başlangıç ölçeği ~${start} ${unit}`,
+    heroActiveProgress: (done, total) => `İlk adımlar: ${done}/${total} tamam`,
+    heroActiveCta: "Projene devam et →",
 
     guideSuffix: "— temeller",
     guideCalendarTitle: "🗓️ Sezon takvimi",
