@@ -14,6 +14,7 @@ import GuideScreen from "./GuideScreen";
 import PlanScreen from "./PlanScreen";
 import GrantsScreen from "./GrantsScreen";
 import FarmScreen from "./FarmScreen";
+import Onboarding from "./Onboarding";
 
 type Screen = "home" | "guide" | "plan" | "grants" | "farm";
 
@@ -34,6 +35,7 @@ interface Props {
 export default function FarmateApp({ crops, initialCropId }: Props) {
   const [lang, setLang] = useState<Lang>(DEFAULT_LANG);
   const [areaUnit, setAreaUnit] = useState<AreaUnit>("acre");
+  const [showOnboarding, setShowOnboarding] = useState(false);
   const [screen, setScreen] = useState<Screen>("home");
   const [activeCropId, setActiveCropId] = useState(initialCropId);
   const [doneIds, setDoneIds] = useState<string[]>([]);
@@ -73,6 +75,17 @@ export default function FarmateApp({ crops, initialCropId }: Props) {
     }
   }, []);
 
+  // Show the welcome tour once, on first ever visit.
+  useEffect(() => {
+    try {
+      if (!window.localStorage.getItem("farmate:onboarded")) {
+        setShowOnboarding(true);
+      }
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
   // Keep <html lang> in sync for accessibility.
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -99,6 +112,15 @@ export default function FarmateApp({ crops, initialCropId }: Props) {
       }
       return next;
     });
+  };
+
+  const dismissOnboarding = () => {
+    setShowOnboarding(false);
+    try {
+      window.localStorage.setItem("farmate:onboarded", "1");
+    } catch {
+      /* ignore */
+    }
   };
 
   const cycleUnit = () => {
@@ -206,6 +228,10 @@ export default function FarmateApp({ crops, initialCropId }: Props) {
           </button>
         ))}
       </nav>
+
+      {showOnboarding && (
+        <Onboarding lang={lang} onDismiss={dismissOnboarding} />
+      )}
     </div>
   );
 }

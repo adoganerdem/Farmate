@@ -101,6 +101,11 @@ interface UIStrings {
   progress: (done: number, total: number) => string;
   farmBadgeTitle: string;
   farmBadgeBody: string;
+
+  obTitle: string;
+  obIntro: string;
+  obSteps: { icon: string; text: string }[];
+  obCta: string;
 }
 
 export const UI: Record<Lang, UIStrings> = {
@@ -222,6 +227,17 @@ export const UI: Record<Lang, UIStrings> = {
     progress: (done, total) => `${done} of ${total} steps done`,
     farmBadgeTitle: "🏅 First steps complete!",
     farmBadgeBody: "You finished every starting task. You're ready to get growing — nice work!",
+    obTitle: "👋 Welcome to Farmate",
+    obIntro:
+      "Your friendly guide from zero to your first harvest — no experience needed. Here's the app in 20 seconds:",
+    obSteps: [
+      { icon: "🏠", text: "Home — pick your crop and see this season's alerts" },
+      { icon: "📖", text: "Guide — the basics, a live season program, and soil" },
+      { icon: "💰", text: "Plan — turn an income goal into a realistic, funded plan" },
+      { icon: "🏦", text: "Grants — real government loans & grants you may qualify for" },
+      { icon: "🌾", text: "My Farm — your first-steps checklist" },
+    ],
+    obCta: "Let's grow 🌱",
   },
 
   tr: {
@@ -342,5 +358,16 @@ export const UI: Record<Lang, UIStrings> = {
     progress: (done, total) => `${total} adımdan ${done} tamam`,
     farmBadgeTitle: "🏅 İlk adımlar tamam!",
     farmBadgeBody: "Bütün başlangıç görevlerini bitirdin. Artık yetiştirmeye hazırsın — eline sağlık!",
+    obTitle: "👋 Farmate'e hoş geldin",
+    obIntro:
+      "Sıfırdan ilk hasadına kadar sana yol gösteren dostun — deneyim gerekmez. İşte 20 saniyede uygulama:",
+    obSteps: [
+      { icon: "🏠", text: "Ana Sayfa — ürününü seç ve bu sezonun uyarılarını gör" },
+      { icon: "📖", text: "Rehber — temeller, canlı sezon programı ve toprak" },
+      { icon: "💰", text: "Plan — gelir hedefini gerçekçi, finanse edilmiş bir plana çevir" },
+      { icon: "🏦", text: "Destekler — alabileceğin gerçek devlet kredileri ve hibeleri" },
+      { icon: "🌾", text: "Çiftliğim — ilk adımlar kontrol listen" },
+    ],
+    obCta: "Hadi başlayalım 🌱",
   },
 };

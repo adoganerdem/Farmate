@@ -506,6 +506,70 @@ body {
   margin-top: 2px;
 }
 
+/* onboarding overlay */
+.ob-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(58, 48, 32, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+  animation: pop 0.25s ease;
+}
+.ob-card {
+  background: var(--milk);
+  border-radius: 24px;
+  padding: 22px 20px;
+  max-width: 360px;
+  width: 100%;
+  box-shadow: 0 8px 24px rgba(58, 48, 32, 0.3);
+}
+.ob-title {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--grass-dark);
+}
+.ob-intro {
+  margin: 8px 0 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.ob-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ob-steps li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 7px 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.ob-ic {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.ob-cta {
+  width: 100%;
+  margin-top: 14px;
+  background: var(--wheat);
+  border: none;
+  border-radius: 14px;
+  padding: 14px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--ink);
+  box-shadow: 0 3px 0 var(--wheat-deep);
+  cursor: pointer;
+}
+
 /* completion badge (my farm) */
 .badge-card {
   background: linear-gradient(135deg, var(--wheat) 0%, var(--grass) 100%);
