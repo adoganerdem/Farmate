@@ -55,7 +55,16 @@ interface UIStrings {
   planTabSetup: string;
   planTabProgram: string;
   planTabBudget: string;
+  planTabDecisions: string;
   planNeedCalc: string;
+  decisionsIntro: string;
+  decIncluded: string;
+  decYieldShort: string;
+  decSummaryTitle: (unit: string) => string;
+  decExtraCost: string;
+  decYieldEffect: string;
+  decProfitRange: string;
+  decDisclaimer: string;
   planIntro: string;
   planIncomeLabel: string;
   planPerMonth: string;
@@ -167,8 +176,19 @@ export const UI: Record<Lang, UIStrings> = {
     planTabSetup: "🎯 Setup",
     planTabProgram: "📊 Program",
     planTabBudget: "🧾 Budget",
+    planTabDecisions: "🧪 Decisions",
     planNeedCalc:
       "Set your goal and capital in Setup, then Calculate to see your program.",
+    decisionsIntro:
+      "Explore trade-offs: each choice has a cost and an estimated effect on yield.",
+    decIncluded: "included",
+    decYieldShort: "yield",
+    decSummaryTitle: (unit) => `Your choices, per ${unit}`,
+    decExtraCost: "Extra cost",
+    decYieldEffect: "Yield effect",
+    decProfitRange: "Est. profit range",
+    decDisclaimer:
+      "Illustrative estimates to compare options — not a promise. Real effects depend on your soil, weather, and management.",
     planIntro:
       "🎯 Tell us your goal, we'll estimate how much land you'd need. These are *ballpark ranges*, not a promise — real results depend on your soil, weather, and management.",
     planIncomeLabel: "Target monthly income",
@@ -325,8 +345,19 @@ export const UI: Record<Lang, UIStrings> = {
     planTabSetup: "🎯 Kurulum",
     planTabProgram: "📊 Program",
     planTabBudget: "🧾 Bütçe",
+    planTabDecisions: "🧪 Kararlar",
     planNeedCalc:
       "Kurulum'da hedef ve sermayeni gir, sonra Hesapla'ya bas — programın burada çıkacak.",
+    decisionsIntro:
+      "Ödünleşimleri keşfet: her seçimin bir maliyeti ve verime tahmini bir etkisi var.",
+    decIncluded: "dahil",
+    decYieldShort: "verim",
+    decSummaryTitle: (unit) => `${unit} başına seçimlerin`,
+    decExtraCost: "Ek maliyet",
+    decYieldEffect: "Verim etkisi",
+    decProfitRange: "Tahmini kâr aralığı",
+    decDisclaimer:
+      "Seçenekleri karşılaştırmak için örnek tahminler — bir vaat değil. Gerçek etkiler toprağına, havaya ve yönetimine bağlıdır.",
     planIntro:
       "🎯 Hedefini söyle, ne kadar araziye ihtiyacın olacağını tahmin edelim. Bunlar *kabaca aralıklardır*, bir söz değil — gerçek sonuç toprağına, havaya ve yönetimine bağlıdır.",
     planIncomeLabel: "Hedef aylık gelir",

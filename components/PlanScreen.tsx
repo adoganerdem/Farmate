@@ -69,6 +69,7 @@ export default function PlanScreen({
   const planKey = `farmate:plan:${crop.id}`;
   const budgetKey = `farmate:budget:${crop.id}`;
   const actualKey = `farmate:actual:${crop.id}`;
+  const decisionsKey = `farmate:decisions:${crop.id}`;
 
   const [goal, setGoal] = useState(4000);
   const [price, setPrice] = useState(plan?.price.default ?? 0);
@@ -78,7 +79,10 @@ export default function PlanScreen({
     defaultBudget(plan)
   );
   const [actuals, setActuals] = useState<Record<string, number>>({});
-  const [tab, setTab] = useState<"setup" | "program" | "budget">("setup");
+  const [choices, setChoices] = useState<Record<string, string>>({});
+  const [tab, setTab] = useState<
+    "setup" | "program" | "budget" | "decisions"
+  >("setup");
 
   // Restore saved plan + budget on mount / crop change.
   useEffect(() => {
@@ -120,6 +124,23 @@ export default function PlanScreen({
     } catch {
       setActuals({});
     }
+
+    const baseChoices: Record<string, string> = {};
+    (crop.detail?.decisions ?? []).forEach((d) => {
+      baseChoices[d.id] = d.options[0]?.id;
+    });
+    try {
+      const savedC = window.localStorage.getItem(decisionsKey);
+      if (savedC) {
+        const parsed = JSON.parse(savedC) as Record<string, string>;
+        (crop.detail?.decisions ?? []).forEach((d) => {
+          if (parsed[d.id]) baseChoices[d.id] = parsed[d.id];
+        });
+      }
+    } catch {
+      /* no saved choices yet */
+    }
+    setChoices(baseChoices);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [crop.id]);
 
@@ -163,6 +184,18 @@ export default function PlanScreen({
       const next = { ...prev, [id]: value };
       try {
         window.localStorage.setItem(actualKey, JSON.stringify(next));
+      } catch {
+        /* storage unavailable */
+      }
+      return next;
+    });
+  };
+
+  const updateChoice = (decisionId: string, optionId: string) => {
+    setChoices((prev) => {
+      const next = { ...prev, [decisionId]: optionId };
+      try {
+        window.localStorage.setItem(decisionsKey, JSON.stringify(next));
       } catch {
         /* storage unavailable */
       }
@@ -228,6 +261,27 @@ export default function PlanScreen({
     (x): x is NonNullable<typeof x> => Boolean(x)
   );
 
+  // Decision engine: chosen options add cost and shift yield (illustrative).
+  const fmtPct = (n: number) => `${n > 0 ? "+" : ""}${n}`;
+  const decisions = crop.detail?.decisions ?? [];
+  let decExtraCost = 0;
+  let decEffLow = 0;
+  let decEffHigh = 0;
+  decisions.forEach((d) => {
+    const opt = d.options.find((o) => o.id === choices[d.id]) ?? d.options[0];
+    if (opt) {
+      decExtraCost += opt.cost;
+      decEffLow += opt.yieldEffectPct.low;
+      decEffHigh += opt.yieldEffectPct.high;
+    }
+  });
+  const decProfitLow =
+    plan.yield.mid * (1 + decEffLow / 100) * price -
+    (plan.costPerUnit + decExtraCost);
+  const decProfitHigh =
+    plan.yield.mid * (1 + decEffHigh / 100) * price -
+    (plan.costPerUnit + decExtraCost);
+
   return (
     <div className="screen">
       <div className="section-h">{ui.planTitle}</div>
@@ -253,6 +307,13 @@ export default function PlanScreen({
           onClick={() => setTab("budget")}
         >
           {ui.planTabBudget}
+        </button>
+        <button
+          type="button"
+          className={"plan-tab" + (tab === "decisions" ? " active" : "")}
+          onClick={() => setTab("decisions")}
+        >
+          {ui.planTabDecisions}
         </button>
       </div>
 
@@ -584,6 +645,88 @@ export default function PlanScreen({
               {ui.fundingCta}
             </button>
           </div>
+        </>
+      )}
+
+      {tab === "decisions" && (
+        <>
+          <div className="tip-card" style={{ borderLeftColor: "var(--grass)" }}>
+            🧪 {ui.decisionsIntro}
+          </div>
+          {decisions.map((d) => {
+            const chosen = choices[d.id] ?? d.options[0]?.id;
+            return (
+              <div className="decision-card" key={d.id}>
+                <div className="decision-title">
+                  {d.emoji} {t(d.title, lang)}
+                </div>
+                <div className="decision-options">
+                  {d.options.map((o) => {
+                    const selected = chosen === o.id;
+                    const baseline =
+                      o.cost === 0 &&
+                      o.yieldEffectPct.low === 0 &&
+                      o.yieldEffectPct.high === 0;
+                    const meta = baseline
+                      ? ui.decIncluded
+                      : [
+                          o.cost > 0
+                            ? `+${plan.currency}${Math.round(
+                                perAreaRate(o.cost, areaUnit)
+                              ).toLocaleString(locale)}/${areaLabel}`
+                            : null,
+                          o.yieldEffectPct.low !== 0 ||
+                          o.yieldEffectPct.high !== 0
+                            ? `${fmtPct(o.yieldEffectPct.low)}–${fmtPct(
+                                o.yieldEffectPct.high
+                              )}% ${ui.decYieldShort}`
+                            : null,
+                        ]
+                          .filter(Boolean)
+                          .join(" · ");
+                    return (
+                      <button
+                        key={o.id}
+                        type="button"
+                        className={
+                          "decision-opt" + (selected ? " selected" : "")
+                        }
+                        onClick={() => updateChoice(d.id, o.id)}
+                      >
+                        <span className="decision-opt-label">
+                          {t(o.label, lang)}
+                        </span>
+                        <span className="decision-opt-meta">{meta}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+
+          <div className="section-h" style={{ marginTop: 18 }}>
+            {ui.decSummaryTitle(areaLabel)}
+          </div>
+          <div className="plan-card">
+            <div className="budget-sum total">
+              <span>{ui.decExtraCost}</span>
+              <span className="val">+{moneyArea(decExtraCost)}</span>
+            </div>
+            <div className="budget-sum">
+              <span>{ui.decYieldEffect}</span>
+              <span className="val">
+                {fmtPct(decEffLow)}–{fmtPct(decEffHigh)}%
+              </span>
+            </div>
+            <div className="budget-sum total">
+              <span>{ui.decProfitRange}</span>
+              <span className="val">
+                {moneyArea(decProfitLow)} – {moneyArea(decProfitHigh)}
+              </span>
+            </div>
+          </div>
+          <div className="source-note">{ui.decDisclaimer}</div>
         </>
       )}
     </div>

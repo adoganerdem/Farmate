@@ -528,6 +528,67 @@ const cornIowa: Crop = {
         sponsorship: "organic",
       },
     ],
+    // Illustrative production choices — cost + estimated yield effect ranges.
+    // NOT guarantees; framed as estimates in the UI (legal-safety principle).
+    decisions: [
+      {
+        id: "planting-timing",
+        emoji: "🎯",
+        title: { en: "Planting timing", tr: "Ekim zamanlaması" },
+        options: [
+          {
+            id: "on-time",
+            label: { en: "On time (optimal window)", tr: "Zamanında (ideal pencere)" },
+            cost: 0,
+            yieldEffectPct: { low: 0, high: 0 },
+          },
+          {
+            id: "late",
+            label: { en: "Late planting", tr: "Geç ekim" },
+            cost: 0,
+            yieldEffectPct: { low: -15, high: -5 },
+          },
+        ],
+      },
+      {
+        id: "spraying",
+        emoji: "💧",
+        title: { en: "Spraying method", tr: "İlaçlama yöntemi" },
+        options: [
+          {
+            id: "standard-spray",
+            label: { en: "Standard sprayer", tr: "Standart pülverizatör" },
+            cost: 0,
+            yieldEffectPct: { low: 0, high: 0 },
+          },
+          {
+            id: "drone-spray",
+            label: { en: "Drone spraying", tr: "Dronla ilaçlama" },
+            cost: 25,
+            yieldEffectPct: { low: 3, high: 8 },
+          },
+        ],
+      },
+      {
+        id: "seed-type",
+        emoji: "🌱",
+        title: { en: "Seed type", tr: "Tohum tipi" },
+        options: [
+          {
+            id: "standard-seed",
+            label: { en: "Standard hybrid", tr: "Standart hibrit" },
+            cost: 0,
+            yieldEffectPct: { low: 0, high: 0 },
+          },
+          {
+            id: "premium-seed",
+            label: { en: "Premium / traited", tr: "Islah edilmiş / primli" },
+            cost: 30,
+            yieldEffectPct: { low: 4, high: 10 },
+          },
+        ],
+      },
+    ],
   },
 };
 

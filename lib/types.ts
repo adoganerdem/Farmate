@@ -138,6 +138,25 @@ export interface SeasonAlert {
   source: Source;
 }
 
+/** One production choice with trade-offs (the decision/simulation engine).
+ *  Effect numbers are illustrative estimates/ranges unless a Source grounds them —
+ *  never presented as guarantees (legal-safety + no-fabrication principles). */
+export interface DecisionOption {
+  id: string;
+  label: Localized;
+  /** Extra cost per land unit (canonical acre); 0 for the baseline option. */
+  cost: number;
+  /** Estimated yield effect range, in percent (can be negative). */
+  yieldEffectPct: { low: number; high: number };
+}
+
+export interface Decision {
+  id: string;
+  emoji: string;
+  title: Localized;
+  options: DecisionOption[];
+}
+
 /** Full teaching content for an available crop. */
 export interface CropDetail {
   guide: {
@@ -169,6 +188,8 @@ export interface CropDetail {
   growthStages: GrowthStage[];
   /** Curated funding programs for this crop + region. */
   incentives: Incentive[];
+  /** Production choices to simulate cost/yield trade-offs (illustrative). */
+  decisions: Decision[];
 }
 
 export interface Crop {
